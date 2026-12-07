@@ -1,0 +1,300 @@
+{
+  "_comment": [
+    "The open-source licences screen's entries that no package manager reports (views.md 'About'):",
+    "native libraries, C code embedded in Go modules, data, models and artwork. gen-licenses.py merges",
+    "them with the Go modules and Android libraries it finds itself. Keep them in step with ../NOTICE",
+    "and ../deps.lock. A text is a path under deliverable/, 'go:<module>/<file>' (a file of a Go",
+    "module linked into libmost.so), 'tp:<path>' (under build/third_party) or 'tar:<tarball>!<member>'",
+    "(a member of a tarball under build/third_party); 'a | b' tries a, then b. Several texts are joined.",
+    "A version is literal, 'go:<module>' (that module's version) or 'go-re:<module>/<file>!<regex>'."
+  ],
+  "components": [
+    {
+      "group": "data",
+      "name": "Material Icons by Google",
+      "version": "Flutter 3.41.9 font archive",
+      "license": "CC-BY-4.0",
+      "url": "https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip",
+      "note": "MaterialIcons-Regular.otf subset to the 260 exact glyphs used by LocalSend v1.19.0 verification. Original SHA-256 d9865b671a09d683d13a863089d8825e0f61a37696ce5d7d448bc8023aa62453. The subset preserves the original outlines, code points and advances.",
+      "texts": ["licenses/texts/CC-BY-4.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "LocalSend verification icon ordering",
+      "version": "1.19.0",
+      "license": "Apache-2.0",
+      "url": "https://github.com/localsend/localsend/blob/v1.19.0/app/lib/util/fingerprint_alphabet.dart",
+      "note": "The ordered icon alphabet from the LocalSend contributors, mapped to the exact Material Icons code points from Flutter 3.41.9.",
+      "texts": ["licenses/texts/Apache-2.0.txt"]
+    },
+    {
+      "group": "android",
+      "name": "JavaSteam",
+      "version": "1.8.0",
+      "license": "MIT",
+      "url": "https://github.com/Longi94/JavaSteam",
+      "note": "Steam Friends transport with local opt-in machine metadata and the upstream OkHttp WebSocket transport.",
+      "texts": ["app/android/src/main/kotlin/in/dragonbra/javasteam/LICENSE"]
+    },
+    {
+      "group": "android",
+      "name": "Fossify Phone (call handling, adapted)",
+      "version": "eb1d3859d2c060329a63bb8e8e2a5ccd2897b5ff",
+      "license": "GPL-3.0-only",
+      "url": "https://github.com/FossifyOrg/Phone",
+      "note": "The cellular call state in CellularCalls.kt (the primary call, call waiting, swap, merge and audio routes) is adapted from Fossify Phone's CallManager and CallService, which credit Chooloo/call_manage. The AGPL-3.0 (section 13) allows combining it with GPL-3.0 code.",
+      "texts": ["licenses/texts/GPL-3.0.txt"]
+    },
+    {
+      "group": "native",
+      "name": "libsignal-ffi (libsignal)",
+      "version": "0.106.1",
+      "license": "AGPL-3.0-only",
+      "url": "https://github.com/signalapp/libsignal",
+      "note": "Signal's Rust protocol library, linked into libmost.so for the Signal connector. Its Rust crates are listed under \"Rust crates in libsignal-ffi\".",
+      "texts": ["tp:libsignal-0.106.1/LICENSE | tar:dl/libsignal-v0.106.1.tar.gz!libsignal-0.106.1/LICENSE | LICENSE"]
+    },
+    {
+      "group": "native",
+      "name": "whisper.cpp and ggml",
+      "version": "1.9.5",
+      "license": "MIT",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "note": "On-device voice transcription, built into libmost_whisper.so.",
+      "texts": ["tar:whisper.cpp-1.9.5.tar.gz!whisper.cpp-1.9.5/LICENSE | tp:whisper.cpp-1.9.5/LICENSE"]
+    },
+    {
+      "group": "native",
+      "name": "SQLite",
+      "version": "go-re:github.com/mattn/go-sqlite3/sqlite3-binding.c!#define SQLITE_VERSION\\s+\"([^\"]+)\"",
+      "license": "blessing (public domain)",
+      "url": "https://www.sqlite.org",
+      "note": "The database engine, compiled into libmost.so from go-sqlite3's amalgamation.",
+      "texts": ["licenses/texts/SQLite-blessing.txt"]
+    },
+    {
+      "group": "native",
+      "name": "libwebp",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause",
+      "url": "https://chromium.googlesource.com/webm/libwebp",
+      "note": "WebP image encoding and decoding, compiled into libmost.so from go.mau.fi/webp.",
+      "texts": ["go:go.mau.fi/webp/internal/libwebp-1.6.0/COPYING", "go:go.mau.fi/webp/internal/libwebp-1.6.0/PATENTS"]
+    },
+    {
+      "group": "native",
+      "name": "LLVM libc++ (Android NDK 27.1)",
+      "version": "27.1.12297006",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "url": "https://libcxx.llvm.org",
+      "note": "The C++ standard library, linked statically into libmost.so and libmost_whisper.so.",
+      "texts": ["licenses/texts/Apache-2.0-WITH-LLVM-exception.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Whisper speech models (ggml-base-q5_1, ggml-small-q5_1)",
+      "version": "ggerganov/whisper.cpp",
+      "license": "MIT",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp",
+      "note": "OpenAI's Whisper weights in ggml format, downloaded on the user's tap; not in the APK.",
+      "texts": ["licenses/texts/Whisper-MIT.txt"]
+    },
+    {
+      "group": "data",
+      "name": "blink-multilingual-64M static embedding model",
+      "version": "minishlab/blink-multilingual-64M a7198ef",
+      "license": "MIT",
+      "url": "https://huggingface.co/minishlab/blink-multilingual-64M",
+      "note": "Minish's multilingual static embedding table for suggested replies, downloaded on Wi-Fi when the user turns Language model on and trimmed on the device; not in the APK. The model card states MIT; the repository has no licence file, so the MIT text is shown with Minish as the holder.",
+      "texts": ["licenses/texts/blink-MIT.txt"]
+    },
+    {
+      "group": "data",
+      "name": "OPUS-MT translation models (mul-en, en-mul)",
+      "version": "Xenova/opus-mt-mul-en 72a05e4, Xenova/opus-mt-en-mul e57f975",
+      "license": "Apache-2.0",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-mul-en",
+      "note": "Mongolian translation models by Jörg Tiedemann and the Language Technology Research Group at the University of Helsinki (OPUS-MT, Tatoeba Translation Challenge), exported to int8 ONNX by Xenova; downloaded on the user's tap, not in the APK. The Hugging Face model cards state Apache-2.0; the OPUS-MT project also publishes its models under CC-BY 4.0, whose text follows.",
+      "texts": ["licenses/texts/Apache-2.0.txt", "licenses/texts/CC-BY-4.0.txt"]
+    },
+    {
+      "group": "native",
+      "name": "sherpa-onnx",
+      "version": "2.0.3",
+      "license": "Apache-2.0",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "standard_only": true,
+      "note": "On-device speech runtime for friends' voices (talk-mode.md): the release's Android JNI library libsherpa-onnx-jni.so with ONNX Runtime (MIT) linked in statically, and its Kotlin API sources.",
+      "texts": ["licenses/texts/Apache-2.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Pocket TTS (int8 sherpa-onnx export)",
+      "version": "csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26 4145e1e",
+      "license": "CC-BY-4.0",
+      "url": "https://huggingface.co/kyutai/pocket-tts",
+      "standard_only": true,
+      "note": "Kyutai's Pocket TTS weights (kyutai/pocket-tts), exported to ONNX and quantized by the sherpa-onnx project; downloaded on the user's tap, not in the APK. Kyutai forbids voice cloning without explicit and lawful consent.",
+      "texts": ["licenses/texts/CC-BY-4.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Silero VAD",
+      "version": "sherpa-onnx asr-models silero_vad.onnx",
+      "license": "MIT",
+      "url": "https://github.com/snakers4/silero-vad",
+      "standard_only": true,
+      "note": "Voice activity detection for friends' voices; downloaded on the user's tap, not in the APK.",
+      "texts": ["licenses/texts/SileroVAD-MIT.txt"]
+    },
+    {
+      "group": "data",
+      "name": "GTCRN speech enhancement",
+      "version": "sherpa-onnx speech-enhancement-models gtcrn_simple.onnx",
+      "license": "MIT",
+      "url": "https://github.com/Xiaobin-Rong/gtcrn",
+      "standard_only": true,
+      "note": "Noise reduction for friends' voices; downloaded on the user's tap, not in the APK.",
+      "texts": ["licenses/texts/GTCRN-MIT.txt"]
+    },
+    {
+      "group": "data",
+      "name": "3D-Speaker CAM++ speaker embedding (VoxCeleb)",
+      "version": "sherpa-onnx speaker-recongition-models 3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx",
+      "license": "Apache-2.0",
+      "url": "https://github.com/modelscope/3D-Speaker",
+      "standard_only": true,
+      "note": "Tells speakers apart for friends' voices; downloaded on the user's tap, not in the APK.",
+      "texts": ["licenses/texts/Apache-2.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "ML Kit models and Gemini Nano",
+      "standard_only": true,
+      "version": "Google Play services",
+      "license": "ML Kit Terms of Service",
+      "url": "https://developers.google.com/ml-kit/terms",
+      "note": "Translation models and Gemini Nano are downloaded by Google Play services and AICore; the libraries are listed under Android libraries.",
+      "texts": ["licenses/texts/ML-Kit-terms.txt"]
+    },
+    {
+      "group": "data",
+      "name": "libphonenumber offline geocoding data",
+      "version": "9.0.32, as bundled by github.com/nyaruka/phonenumbers v1.8.1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/libphonenumber/tree/master/resources/geocoding",
+      "note": "Phone number prefix to city or region, used on the device to guess where people live (graph.md \"Where people live\"). Embedded unaltered in the phonenumbers Go module.",
+      "texts": ["licenses/texts/Apache-2.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "GeoNames gazetteer",
+      "version": "cities15000, dump of 2026-11-23",
+      "license": "CC-BY-4.0",
+      "url": "https://www.geonames.org",
+      "note": "Graph's on-device gazetteer (cities15000, countryInfo, admin1CodesASCII), compacted by deliverable/scripts/build-gazetteer.py: Latin-script alternate names, rounded coordinates. Data © GeoNames contributors.",
+      "texts": ["licenses/texts/CC-BY-4.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "MVARCS mark-certificate roots",
+      "version": "482fffe",
+      "license": "Unlicense",
+      "url": "https://github.com/markcerts/mvarcs",
+      "note": "The root certificates the BIMI Mark Verifying Authorities (DigiCert, Entrust, GlobalSign, SSL.com) publish, embedded in libmost.so to validate senders' brand logos.",
+      "texts": ["licenses/texts/Unlicense.txt"]
+    },
+    {
+      "group": "data",
+      "name": "OpenStreetMap map tiles",
+      "version": "tile.openstreetmap.org",
+      "license": "ODbL-1.0 (data), CC-BY-SA-2.0 (cartography)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "note": "Graph's map and location messages draw OpenStreetMap tiles, fetched when shown; not in the APK. © OpenStreetMap contributors.",
+      "texts": ["licenses/texts/ODbL-1.0.txt", "licenses/texts/CC-BY-SA-2.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Simple Icons network marks",
+      "version": "16.38.1",
+      "license": "CC0-1.0 (trademarks of their owners)",
+      "url": "https://simpleicons.org",
+      "note": "The network marks (BrandMarks.kt) and the notification icons generated from them. The marks are trademarks of their respective owners: WhatsApp, Messenger and Instagram (Meta Platforms), Telegram (Telegram FZ-LLC), Google Messages, Gmail, Google Chat, Google Photos and Google Calendar (Google LLC), Signal (Signal Technology Foundation), Discord (Discord Inc.), Reddit (Reddit Inc.), X (X Corp.), GitHub (GitHub Inc.), Matrix (The Matrix.org Foundation C.I.C.), the XMPP logo (XMPP Standards Foundation), LocalSend (LocalSend project), Steam (Valve Corporation) and LINE (LY Corporation). mux is not affiliated with, sponsored or endorsed by any of them; the marks only show which network a message or chat is on.",
+      "texts": ["licenses/texts/CC0-1.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Slack and LinkedIn network marks",
+      "version": "pinned brand artwork",
+      "license": "Trademarks of their owners",
+      "url": "https://brand.slackhq.com/logo",
+      "note": "The octothorpe and [in] tile identify Slack and LinkedIn. Their monochrome geometry is drawn from the official artwork mirrored at https://commons.wikimedia.org/wiki/File:Slack_icon_2019.svg and https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg."
+    },
+    {
+      "group": "data",
+      "name": "Quick Share network mark",
+      "version": "2024 launch mark",
+      "license": "Public domain (trademark of its owners)",
+      "url": "https://commons.wikimedia.org/wiki/File:Quickshare.svg",
+      "note": "The opposing arrows identify Google and Samsung Quick Share. The original asset is listed as public domain on Wikimedia Commons."
+    },
+    {
+      "group": "data",
+      "name": "Bitchat BIT lettering",
+      "version": "1e71e62",
+      "license": "Unlicense",
+      "url": "https://github.com/permissionlesstech/bitchat/blob/1e71e626effc7ab9eb61ca7c144de41eafa3a1c6/bitchat/Assets.xcassets/AppIcon.appiconset/icon_256x256.png",
+      "note": "Monochrome BIT lettering traced from the upstream app artwork.",
+      "texts": ["licenses/texts/Unlicense.txt"]
+    },
+    {
+      "group": "data",
+      "name": "KDE K gear",
+      "version": "official press kit",
+      "license": "LGPL",
+      "url": "https://kde.org/stuff/clipart/",
+      "note": "The standalone KDE gear identifies KDE Connect. KDE and the KDE logo are trademarks of KDE e.V. The original vector artwork is retained in brand/kde-k-gear.svg.",
+      "texts": ["licenses/texts/KDE-mark.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Bonjour network mark",
+      "standard_only": true,
+      "version": "supplied",
+      "license": "Not licensed (trademark of Apple Inc.)",
+      "url": "https://en.wikipedia.org/wiki/Bonjour_(software)#/media/File:Apple_Bonjour_Icon.tiff",
+      "note": "Apple's Bonjour mark, a bitmap supplied by the project owner and bundled unaltered for the colour network icon only. Wikipedia lists the file as non-free (fair use). Bonjour and the Bonjour logo are trademarks of Apple Inc.; used to identify the network.",
+      "texts": ["licenses/texts/Bonjour-mark.txt"]
+    },
+    {
+      "group": "data",
+      "name": "English pronunciation lexicon (lexicon-en-us.txt)",
+      "version": "sherpa-onnx tts-models",
+      "license": "BSD-2-Clause AND Apache-2.0",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models",
+      "note": "Generated by the sherpa-onnx project from CMUdict and Misaki for the mux voices; downloaded on the user's tap; not in the APK.",
+      "texts": ["licenses/texts/BSD-2-Clause.txt", "licenses/texts/Apache-2.0.txt"]
+    },
+    {
+      "group": "data",
+      "name": "Piper voices en_US-kristin-medium and en_US-john-medium",
+      "version": "sherpa-onnx tts-models (int8)",
+      "license": "Public domain",
+      "url": "https://brycebeattie.com/files/tts/",
+      "note": "By Bryce Beattie, trained on public domain LibriVox recordings; downloaded on the user's tap; not in the APK.",
+      "texts": ["licenses/texts/Piper-voices-public-domain.txt"]
+    }
+  ],
+  "go_overrides": {
+    "github.com/ergochat/irc-go": {
+      "license": "ISC AND BSD-3-Clause",
+      "note": "The IRC client of mux's own IRC connector. The module is ISC; its ircevent package, which descends from thoj/go-ircevent, carries its own BSD-3-Clause licence.",
+      "texts": ["go:github.com/ergochat/irc-go/LICENSE", "go:github.com/ergochat/irc-go/ircevent/LICENSE"]
+    },
+    "github.com/beeper/poly1305": {
+      "license": "BSD-3-Clause",
+      "note": "A fork of golang.org/x/crypto's chacha20poly1305 that ships no licence file; its sources carry the Go Authors' BSD-style header, so golang.org/x/crypto's licence is shown.",
+      "texts": ["go:golang.org/x/crypto/LICENSE"]
+    }
+  }
+}

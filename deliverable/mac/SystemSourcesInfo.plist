@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSCameraUsageDescription</key>
+    <string>Use the camera in Connect to scan QR codes on this Mac.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>Import your system contacts into mux when you enable Contacts.</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Read your system calendars in mux when you enable Calendar.</string>
+    <key>NSCalendarsFullAccessUsageDescription</key>
+    <string>Read your system calendars in mux when you enable Calendar. Mux leaves editing to Calendar.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Show Apple Photos and their local previews in mux when you enable Apple Photos.</string>
+</dict>
+</plist>

@@ -1,0 +1,12 @@
+ML Kit
+
+ML Kit's libraries and the models they download are provided by Google under the ML Kit Terms of
+Service and the Google APIs Terms of Service:
+
+  https://developers.google.com/ml-kit/terms
+  https://developers.google.com/terms
+
+They are not open-source software. mux uses them only on the device: translation and language
+identification (downloaded translation models), the bundled barcode (QR) and face detection models, and the
+Gemini Nano prompt API through Android AICore where the phone offers it. No message text is sent to
+Google by mux.

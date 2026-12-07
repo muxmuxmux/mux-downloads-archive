@@ -1,0 +1,12 @@
+mux brings conversations and email into one Android inbox, grouped by person. Connect the accounts you use and find conversations alongside contact and calendar information. The inbox is stored on your device, and mux connects directly to the services you configure. There is no mux server.
+
+<b>Networks</b>
+Matrix, XMPP, IRC, Signal, Telegram, WhatsApp, Messenger, Instagram, Google Chat, Google Messages, Slack, Discord and more, plus IMAP, POP3, Gmail and Outlook email, your phone's SMS, call log, contacts and calendars.
+
+<b>On your device</b>
+Voice transcription runs with a downloadable Whisper model. Translate between English and Mongolian with downloadable OPUS-MT models. Scan QR codes and crop photos manually.
+
+<b>About this edition</b>
+Some connectors use proprietary online services. Which ones you connect is up to you. This edition is built by F-Droid from source and excludes the self-updater, mux voices and friends' voices, LINE, automatic face suggestions and Google ML Kit.
+
+F-Droid signs this edition with its own key, so it cannot update a copy of mux installed from GitHub. Back up your data in mux, uninstall that copy, then restore the backup when you set up this one.

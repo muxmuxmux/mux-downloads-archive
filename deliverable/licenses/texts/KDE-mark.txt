@@ -1,0 +1,13 @@
+KDE K gear artwork from the official KDE Community press kit.
+The press kit releases copying of the artwork under the GNU Lesser General
+Public License (LGPL). The press kit does not specify a version.
+
+Artwork source:
+https://kde.org/stuff/clipart/logo/kde-logo-blue-transparent-source.svg
+License and trademark notice:
+https://kde.org/stuff/clipart/
+GNU LGPL versions:
+https://www.gnu.org/licenses/lgpl-2.1.html
+https://www.gnu.org/licenses/lgpl-3.0.html
+
+KDE and the KDE logo are trademarks of KDE e.V.

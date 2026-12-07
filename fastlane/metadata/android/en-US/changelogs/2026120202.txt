@@ -1,0 +1,1 @@
+First F-Droid release of mux, the on-device unified inbox. Chats, email, contacts and calendars appear in one list, grouped by person. Speech transcription uses Whisper on your device. This edition leaves out the self-updater, mux voices and friends' voices, LINE, automatic face suggestions and Google ML Kit.

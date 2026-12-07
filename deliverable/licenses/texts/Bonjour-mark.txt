@@ -1,0 +1,10 @@
+Bonjour network mark (app/shared/src/androidMain/resources/io/most/shared/marks/bonjour.png)
+
+The file was supplied by the project owner and is bundled unaltered. Its source:
+https://en.wikipedia.org/wiki/Bonjour_(software)#/media/File:Apple_Bonjour_Icon.tiff
+SHA-256: 6e9f4d45aa72a4d3fc77bcfb3cd6b9a29a120428958a1c989493959f03796e09
+
+Wikipedia lists the file as non-free (fair use); it is not licensed to mux.
+Bonjour and the Bonjour logo are trademarks of Apple Inc. The mark is used only to identify the
+network in mux's colour network icons. mux is not affiliated with, sponsored or endorsed by
+Apple Inc.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files most shares with the camera and with viewers (views.md "Attachments and emoji"). -->
+<paths>
+    <cache-path name="picked" path="picked/" />
+    <!-- Downscaled pictures shown in notifications (apps.md "Android notifications"). -->
+    <cache-path name="notif" path="notif/" />
+    <!-- Connect code pictures handed to the share sheet, one per network (views.md "Connect"). -->
+    <cache-path name="qr" path="qr/" />
+    <!-- Pictures of the Graph page and the Map handed to the share sheet, one file overwritten each time (graph.md "Sharing a picture"). -->
+    <cache-path name="share" path="share/" />
+    <cache-path name="email-attachment-shares" path="email-attachment-shares/" />
+    <files-path name="blobs" path="most/blobs/" />
+</paths>

@@ -1,0 +1,70 @@
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional connectors use proprietary services when you add those accounts,
+      such as WhatsApp, Messenger, Instagram, Google Chat, Google Messages, Gmail,
+      Outlook, Slack, Discord, LinkedIn, X, Reddit, Steam, Zoom and ChatGPT.
+Categories:
+  - Contact
+  - Email
+  - Messaging
+License: AGPL-3.0-only
+AuthorName: mux
+WebSite: https://getmux.app
+SourceCode: https://github.com/muxmuxmux/mux
+IssueTracker: https://github.com/muxmuxmux/mux/issues
+Changelog: https://github.com/muxmuxmux/mux/releases
+
+AutoName: mux
+
+RepoType: git
+Repo: https://github.com/muxmuxmux/mux.git
+
+Builds:
+  - versionName: 1.0.2
+    versionCode: 2026120202
+    commit: source-v1.0.2
+    subdir: deliverable/app
+    sudo:
+      - apt-get update
+      - apt-get install -y -t trixie-backports golang-go
+      - apt-get install -y build-essential clang cmake libclang-dev ninja-build pkg-config
+        protobuf-compiler python3 rustup
+    output: android/build/fdroid/outputs/apk/release/android-release-unsigned.apk
+    srclibs:
+      - go@go1.27.3
+      - libsignal@v0.106.1
+      - whisper.cpp@v1.9.5
+    rm:
+      - deliverable/app/shared/src/androidStandard
+      - deliverable/app/shared/android-standard-dependencies.gradle.kts
+      - deliverable/app/gradle/wrapper/gradle-wrapper.jar
+      - deliverable/mac
+    prebuild:
+      - echo 'b24e2fb63253712e8bf14eb36abe60371d4fa6e3566f61aaa42cae1caa097c54  ../core/graph/geo/cities.tsv.gz'
+        | sha256sum -c -
+      - sdkmanager "platforms;android-36" "cmake;3.22.1"
+      - mkdir -p ../build/third_party
+      - cp -a $$libsignal$$ ../build/third_party/libsignal-0.106.1
+      - rm -rf ../build/third_party/libsignal-0.106.1/rust/attest/fuzz/seeds
+      - touch ../build/third_party/libsignal-0.106.1/.most-verified
+      - cp -a $$whisper.cpp$$ ../build/third_party/whisper.cpp-1.9.5
+      - (cd ../build/third_party/whisper.cpp-1.9.5 && rm -rf bindings/java examples
+        models samples tests)
+    scanignore:
+      - deliverable/core/graph/geo/cities.tsv.gz
+    build:
+      - export GOROOT_BOOTSTRAP=$(go env GOROOT)
+      - GO_SOURCE=$(cd $$go$$ && pwd)
+      - (cd "$GO_SOURCE/src" && ./make.bash)
+      - export PATH="$GO_SOURCE/bin:$PATH" GOTOOLCHAIN=local
+      - rustup toolchain install --profile minimal --target aarch64-linux-android
+        1.98.1
+      - ../scripts/build-core-android.sh fdroid
+      - gradle -PmuxFdroid=true :android:assembleRelease
+    ndk: 27.1.12297006
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^source-v[0-9]+\.[0-9]+\.[0-9]+$
+UpdateCheckData: deliverable/app/android/release-version.properties|versionCode=(\d+)|.|versionName=(.+)
+CurrentVersion: 1.0.2
+CurrentVersionCode: 2026120202

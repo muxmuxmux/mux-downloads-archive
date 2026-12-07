@@ -1,0 +1,10 @@
+Piper voices en_US-kristin-medium and en_US-john-medium
+
+By Bryce Beattie (https://brycebeattie.com/files/tts/). Their model cards state:
+
+  Dataset: https://librivox.org
+  License: public domain
+
+Kristin was trained from scratch on about 11.5 hours of LibriVox recordings; John was fine-tuned
+from Kristin on about 12.5 hours of LibriVox recordings. mux downloads the int8 exports published
+by the sherpa-onnx project (https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).

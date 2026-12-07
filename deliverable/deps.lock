@@ -1,0 +1,224 @@
+# most deps.lock: the pinned upstream mautrix release set (architecture.md).
+#
+# Every bridge connector in one build shares one mautrix-go version, so all connectors are pinned to
+# the same monthly release (tag v0.2611.0, released 2026-11-16). The Go module proxy supplies upstream
+# connectors and the documented forks. core/go.sum holds their content hashes.
+#
+# release_set: v0.2611.0
+# format: <module> <version> <git commit> <repository>
+
+go.mau.fi/mautrix-whatsapp   v0.2611.0  64e67416013b475d29e80e0a736d2b9afeb6e8cc  https://github.com/mautrix/whatsapp
+# Telegram story updates, poll results, group read ticks, paid reactions skipped instead of
+# failing a message's reaction sync, groups', channels' and DMs' theme and wallpaper colours, phone call states (mux/incoming-calls, a signed merge of
+# mux/chat-customizations), RemoveConnection (contacts.deleteContacts, mux/person-actions, a signed merge of mux/incoming-calls)
+# and AddConnection (contacts.addContact, mux/person-connect),
+# forked from mautrix/telegram 8d85e547208fcdeae47b08f57bca0a7c8cf910af.
+github.com/muxmuxmux/telegram  v0.2611.1-0.20261203140902-1c379c113b43  1c379c113b43724aa81c783bcc8787cd91a271e9  https://github.com/muxmuxmux/telegram
+# Diagnostic fork of 16f0987cee69791c0da6ccb4387b34a1a954a540. Supports bounded Facebook story reads and retained LightSpeed shape diagnostics,
+# the received contact presence observer, contact username, phone, email and work fields on ghost profiles,
+# Messenger thread cutovers persisted only when changed, in batched transactions,
+# the read-only chatcustom observer for chat themes, chat emoji and nicknames, Messenger and
+# Instagram calls bridged as call messages (mux/incoming-calls, a signed merge of mux/chat-customizations),
+# and Instagram block-and-report, the delete-thread mutation with should_move_future_requests_to_spam
+# (mux/person-actions, a signed merge of mux/incoming-calls), encrypted Messenger and Instagram voice
+# messages that keep their original audio when ffmpeg is unavailable (mux/voice-without-ffmpeg), and the
+# secure-storage PIN restore of encrypted Messenger history (mux/secure-history-pin, which merges
+# mux/voice-without-ffmpeg), and Facebook friends as facebook-degree:1 identifiers.
+go.mau.fi/mautrix-meta => github.com/muxmuxmux/meta v0.2611.1-0.20261203125355-aa5b29fe9178  aa5b29fe91785feb5eeb51da8ad43d15b2de842e  https://github.com/muxmuxmux/meta
+go.mau.fi/mautrix-gmessages  v0.2611.0  3c3a87849d0a1bebc415493927be0314ec7e245b  https://github.com/mautrix/gmessages
+# Member headline and pronouns on ghost profiles, members' public profile slugs as
+# linkedin-public: identifiers, first-degree participants as linkedin-degree:1, and the public
+# profile slug read for an explicitly opened member, forked from mautrix/linkedin v0.2611.0 (c79135a23c50358d3b4547c2ae4712099ea0158a).
+go.mau.fi/mautrix-linkedin => github.com/muxmuxmux/linkedin v0.2611.1-0.20261202174305-fe935a0e060b  fe935a0e060b62455178d92f639faa2856fa743d  https://github.com/muxmuxmux/linkedin
+# Slack RTM status observer, title and pronouns on ghost profiles, and delete chat as conversations.close for DMs, forked from mautrix/slack 2a84859bad1d4486069795b3e75b83f5859db6ae.
+go.mau.fi/mautrix-slack => github.com/muxmuxmux/slack v0.2611.1-0.20261202212937-b541e123f733  b541e123f73332963acffaa7152aad0673b77019  https://github.com/muxmuxmux/slack
+# Signal story callback, chat state, poll ends and Incognito delivery-receipt fork based on upstream v0.2611.0 (77aef41f75c98fc67e8d0d65e5d11797944ed005).
+go.mau.fi/mautrix-signal     v0.2611.1-0.20261202192907-c6699245a66e  c6699245a66e74882138b24e9ededb2255c8aed9  https://github.com/muxmuxmux/signal
+
+# Shared libraries resolved by that release set:
+maunium.net/go/mautrix       v0.33.0                             548c01e53afbe2d4a42cd3d2485b3a373f016ec2  https://github.com/mautrix/go
+go.mau.fi/whatsmeow          v0.0.0-20261116172437-19d61352436f  19d61352436f3aeb21ad2cf93c2e3599ac409415  https://github.com/tulir/whatsmeow
+go.mau.fi/util               v0.11.1                             c30d50a1b7f2d91b7b770bf45ccd80a2d67ed4b6  https://github.com/mautrix/go-util
+github.com/mattn/go-sqlite3  v1.14.53                            93c7e0a2ec6762a38ab371755d49a2b3f4a12e67  https://github.com/mattn/go-sqlite3
+
+# Replace directive required by mautrix-meta (replace directives in dependencies do not propagate):
+github.com/imroc/req/v3 => github.com/beeper/req/v3 v3.0.0-20260925135712-b49593750e56  b49593750e568c42d33e2cec1de78f31efcca804  https://github.com/beeper/req
+
+# Slack RTM status field detection, forked from beeper/slackgo c51406334f5e94090af3c345d40730631060b8d1.
+github.com/slack-go/slack => github.com/muxmuxmux/slackgo v0.0.0-20261201170328-18ab758d3203  18ab758d320331ddba688b80bb0cad5d48a91e54  https://github.com/muxmuxmux/slackgo
+
+# Branch-commit pin, outside the monthly release set (chat-networks.md "Discord"): the bridgev2 port
+# of mautrix-discord has no release, so one commit of its branch is pinned. bump-release.sh keeps it
+# unless DISCORD_COMMIT names another.
+# branch_pin: go.mau.fi/mautrix-discord megadiscord
+go.mau.fi/mautrix-discord  v0.7.6-0.20261123104031-c0ade76546d2  c0ade76546d261d7348195913ba9ae1e7773debc  https://github.com/mautrix/discord
+
+# mux Discord gateway fork adds an ordered observer atop Beeper db8398b15663.
+github.com/bwmarrin/discordgo => github.com/muxmuxmux/discordgo v0.0.0-20261201171334-6a7fc374189c  6a7fc374189c23758f5c7d56bb860481ba03956f  https://github.com/muxmuxmux/discordgo
+
+# Main-commit pin, outside the monthly release set (chat-networks.md "X"): mautrix-twitter's last
+# release (v0.2609.0, 2026-09-16) lags 94 commits of X Chat fixes, including moving to the GraphQL
+# operation IDs X's web client now uses and no longer logging key and plaintext bytes. The pinned
+# commit is the last one of main that still builds on mautrix-go v0.33.0: the next ("dependencies:
+# update", 31b7d59) requires a mautrix-go pseudo-version past v0.33.0, which would move every other
+# connector off the release set. bump-release.sh keeps it unless TWITTER_COMMIT names another.
+# branch_pin: go.mau.fi/mautrix-twitter main
+# Bio, location and verified mark on ghost profiles, forked from that main commit (e388dd1f370cf77186e495270085bec61523fa5f).
+go.mau.fi/mautrix-twitter => github.com/muxmuxmux/twitter v0.2609.1-0.20261202202543-5d5eb21baeb4  5d5eb21baeb419a8028f7f27fd208279c96db662  https://github.com/muxmuxmux/twitter
+
+# Main-commit pin, outside the monthly release set (chat-networks.md "LINE"): Beeper's LINE
+# connector (MIT) has no Go module tags; its 1.2.0 release (2026-05-17) lags six months of fixes.
+# The pinned commit (1941271, 2026-11-19) is the last one of main that builds on mautrix-go v0.33.0:
+# the next ("Revert ... cut off long messages", 33625fa) requires a mautrix-go pseudo-version past
+# v0.33.0, which would move every other connector off the release set. Fixes after it that most
+# lacks until the release set moves: no password re-login when a token refresh fails (d94e2b4),
+# Letter Sealing readiness before plain-text sends (a037325), logging out of LINE when a login is
+# removed (332d8cb). bump-release.sh keeps it unless LINE_COMMIT names another.
+# mux fork of upstream 1941271 adds read-only contact status messages.
+# branch_pin: github.com/muxmuxmux/line stories/profile-status
+github.com/muxmuxmux/line  v0.0.0-20261201170412-2734316a9881  2734316a9881172a822536227ced07de700572d7  https://github.com/muxmuxmux/line
+
+# Community connector, main-commit pin outside the release set (chat-networks.md "Google Chat"):
+# Deniel9204/mautrix-googlechat (AGPL-3.0), a bridgev2 Go port of mautrix-googlechat by one main
+# author, self-described pre-alpha; the only maintained Go Google Chat connector (mautrix/googlechat
+# is Python on master, and its Go megabridge branch has had no commit since 2025-04-30). The pinned
+# commit (5eeada1, 2026-10-28) is main's head: release v0.2609.2 (2026-09-30) plus three commits that
+# change only docs and comments. It requires mautrix-go v0.31.0 and go.mau.fi/util v0.10.1 and
+# builds unmodified on the release set's v0.33.0 and v0.11.1; it adds no other module. Its logins'
+# cookies are kept in the secret store by most's core (core/loginseal). bump-release.sh keeps it
+# unless GOOGLECHAT_COMMIT names another.
+# branch_pin: github.com/Deniel9204/mautrix-googlechat main
+github.com/Deniel9204/mautrix-googlechat  v0.2609.3-0.20261028200540-5eeada18f6ed  5eeada18f6edc8cb125a46870f6e1ce9ff53f22d  https://github.com/Deniel9204/mautrix-googlechat
+
+# Community connector, outside the release set (xmpp.md "XMPP"): keplersj/mautrix-xmpp (MIT), a
+# bridgev2 connector on mellium.im/xmpp. Its release requires mautrix-go v0.32.0 and builds
+# unmodified on the release set's v0.33.0; it raises github.com/mattn/go-isatty to v0.0.24 and pulls
+# in github.com/prometheus/client_golang v1.25.0 (Apache-2.0) for its metrics, which most leaves off.
+# Moving it is a deliberate step with its own build and tests. mux uses the muxmuxmux fork of v0.2.1,
+# which adds the Incognito gate (quiet sessions, gated delivery receipts), contact presence, XEP-0191
+# blocking, roster removal, and roster add with subscribe and its state (people.md "On the network",
+# "Connect and add")
+# (safety.md "Incognito and presence"). Its XMPP stack (BSD-2-Clause), which most's own Bonjour chat
+# connector shares:
+github.com/keplersj/mautrix-xmpp => github.com/muxmuxmux/mautrix-xmpp  v0.2.2-0.20261203141153-7158a2eb3436  7158a2eb3436ba0a1e6f4d868ede0cedf39670b4  https://github.com/muxmuxmux/mautrix-xmpp
+mellium.im/xmpp                   v0.23.0  d5a1c5e32dde38485f4350c823192c76798a635d  https://codeberg.org/mellium/xmpp
+mellium.im/sasl                   v0.3.2   33407e95e7ed512504470747a1d2d34af6c07edf  https://codeberg.org/mellium/sasl
+mellium.im/xmlstream              v0.15.4  815d0dd1c3cd6f7e01356174837c34e1bfb9a9c1  https://codeberg.org/mellium/xmlstream
+
+# Toolchain used for this build: go1.27.3, Android NDK 27.1.12297006, build tags goolm,sqlite_fts5.
+
+# ---- native (kept by bump-release.sh) ----
+# The Signal connector's Rust libsignal-ffi (chat-networks.md "Signal"), at exactly the libsignal
+# that mautrix-signal v0.2611.0 pins (its pkg/libsignalgo/libsignal submodule and
+# signalversion.Version). scripts/build-libsignal.sh downloads the tag's tarball, checks its SHA-256
+# (9287efdd196eb4ebb0f9b41e0e232ec1b7202e7b40a2f5b8846097cf1865b5be), and builds it with
+# `cargo --locked` (crates from libsignal's own Cargo.lock) and libsignal's pinned toolchain
+# (rust-toolchain 1.98.1, through rustup), for aarch64-linux-android with NDK 27.1 and for the host.
+# bump-release.sh stops when a new mautrix-signal needs another libsignal.
+github.com/signalapp/libsignal  v0.106.1  904c8dc8216073b078a5f2f5090e3da8382e6a92  https://github.com/signalapp/libsignal
+# On-device transcription (apps.md "On-device language tools"), built from source by
+# app/android/src/main/cpp/CMakeLists.txt, which checks the release tarball's SHA-256
+# (ff1a9053feb509ff9d7729703355541ae9690073a6b1c40eb692c962e0dc1720).
+github.com/ggml-org/whisper.cpp  v1.9.5  d2a764c648779feb36d44363f212a29b00aad1af  https://github.com/ggml-org/whisper.cpp
+# Speech models, downloaded on the user's tap from huggingface.co/ggerganov/whisper.cpp and checked
+# by the app (SpeechModels in app/shared):
+#   ggml-base-q5_1.bin   59707625 bytes   sha256 422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898
+#   ggml-small-q5_1.bin  190085487 bytes  sha256 ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb
+# mux voices for Talk mode (apps.md "Text to speech: sherpa-onnx"): voice data only, run by the
+# sherpa-onnx pinned above for friends' voices; downloaded on the user's tap and checked by the app
+# (MuxVoicesCatalog in app/shared), nothing in the APK. From the sherpa-onnx tts-models release:
+#   vits-piper-en_US-kristin-medium-int8.tar.bz2  20882061 bytes  sha256 16289d7ee8e6b2311a0a0af6531a55f498f82499644a1bb6fddb991fe6fa950c
+#   vits-piper-en_US-john-medium-int8.tar.bz2     20800096 bytes  sha256 2ea2f6cf88bba033be71c941d00cd4d2af35d23655b5d68b7fe8239d519f17b4
+#   lexicon-en-us.txt                              6305773 bytes  sha256 8b67ae549a465eee78f92ecb74644ad90c3c58ce65f19c68baf85878a10ef73a
+# OPUS-MT translation models for Mongolian (apps.md "OPUS-MT"), downloaded on the user's tap and
+# checked by the app (OpusModels in app/shared). Apache-2.0, ONNX int8 exports by Xenova:
+#   huggingface.co/Xenova/opus-mt-mul-en @ 72a05e47cee89c718a9db4dc70d02fef3bc39de8  (Mongolian → English)
+#     onnx/encoder_model_quantized.onnx  52475294  5ce609a524375dbdd9c66b62b82b41abc667799022667ce424f20c245bd56925
+#     onnx/decoder_model_quantized.onnx  59414338  8ac053f1ef3db2dd9013fe66bfc9e30c0a762457ec11610f1e6b0a5cab9ac8d7
+#     source.spm                           706917  c4a99ea3602b29fbf901ade8b93a45efa3d7c64eab8fc5fa812383efa327a87d
+#     vocab.json                          1552293  b1a8216e6f605e72eff0ebfbfc4956e3a906f965c18943843650595e7639bafb
+#   huggingface.co/Xenova/opus-mt-en-mul @ e57f9759f8e1e9ed97067bfc11e53e1eab63e57e  (English → Mongolian, >>mon<<)
+#     onnx/encoder_model_quantized.onnx  52443550  f10f49c2691043ba7cfd2a85d86f84dddda428d4209cf9b495f6e114b313737a
+#     onnx/decoder_model_quantized.onnx  59382346  12c04e64038937e2b51483e9b8cb378ee5be5bad0dbf206097ebe01e507ecc34
+#     source.spm                           790473  9129bf81ef9d5fcc1797ea3061e789dc5f9e5602786b0490238d207d4219e0f5
+#     vocab.json                          1548192  6ded021d39a6bd63339a045a0868f69d29aa8f3b6e53f43af2037246a5aeaca0
+# Suggested replies' language model (suggested-replies.md "Language model"), MIT, downloaded on
+# Wi-Fi when the user turns it on and checked by the core (replyLM in core/api/replymodel.go):
+#   huggingface.co/minishlab/blink-multilingual-64M @ a7198ef875b9a756b8b641ab064542f7408e50f3
+#     tokenizer.json        8277389  169193dd66d750ee493719971bb325ecd35347fe2145d1e7eb4b863f7b5a19c0
+#     model.safetensors   256000088  e5709f744dde2ccdff6799e608308765cb55f7ca9287f33f38bfe2d4a965b3d0
+# Runtimes (Maven): com.microsoft.onnxruntime:onnxruntime-android 1.32.0, com.google.mlkit:genai-prompt 1.0.0-beta4.
+
+# Network marks (apps.md "Network marks", NOTICE): Simple Icons, CC0 1.0, one-colour SVG paths turned
+# into BrandMarks.kt by scripts/gen-brand-marks.py. The marks are trademarks of their owners.
+#   simple-icons  16.38.1  https://github.com/simple-icons/simple-icons  (npm simple-icons@16.38.1)
+#   used: whatsapp telegram messenger instagram googlemessages signal discord reddit x github gmail
+#         line matrix xmpp localsend googlechat steam googlephotos googlecalendar
+# Bitchat's BIT lettering is traced from the Unlicense app icon:
+#   permissionlesstech/bitchat@1e71e626effc7ab9eb61ca7c144de41eafa3a1c6
+#   bitchat/Assets.xcassets/AppIcon.appiconset/icon_256x256.png
+#   SHA-256 303b3b2d7eadf98eee8693e7dd320302aa58e153274539c1fb244d2150faad74
+# KDE Connect uses the standalone official KDE press-kit gear in brand/kde-k-gear.svg (LGPL artwork).
+#   https://kde.org/stuff/clipart/logo/kde-logo-blue-transparent-source.svg
+#   SHA-256 0277740a5aee636eeb719c57d743bb8249fc863115f9b52d11cfee4331345ced
+# Outlook (email.md "Outlook") adds no dependency: XOAUTH2 and the OAuth 2.0 PKCE flow are written in
+#   core/sources/gmail/auth.go and core/sources/outlook on go-imap, go-smtp and net/http.
+# Official marks (NOTICE) for the network icons, turned into OfficialMarks.kt by
+# the same script. Trademarks of their owners, not licensed; W = https://commons.wikimedia.org/wiki/File:
+#   gmail           W/Gmail_icon_(2020).svg                sha256 de129dff939c341be6bb561765719c95362f021db936e88a7455762e6887fb05
+#   slack           W/Slack_icon_2019.svg                  sha256 17160477a475166ad0556e0028e3b0bd0634d70c02e7b920c04a4429ea184ab3
+#   googlemessages  W/Google_Messages_icon_(2022).svg      sha256 a5b0f340963efd8be0fcc9310a83d91bbafbeb60d3c2caff733aa994129f383c
+#   messenger       W/Facebook_Messenger_logo_2020.svg     sha256 d4e5cbf1780329e64b2a0555f28d437c7feb3019e4fbec9a11416b0e3c9b7408
+#   linkedin        W/LinkedIn_icon.svg                    sha256 ac184ed71628b215faf48a26ce146c51210b5b16ffd772d5b0e22e460d76e203
+#   telegram        https://telegram.org/img/t_logo.svg    sha256 85059d5e5bf7bda91ebab30664993c49867a26be6b947834aca16c846581766a
+#   quickshare      W/Quickshare.svg                      sha256 4523c81ff5d8e2145feea00eced17cf588e2833b25c98fdefeb738f46a5a30bb
+#   instagram gradient (hand-copied into NetworkColours.kt)  W/Instagram_logo_2016.svg
+# Bitmap mark (NOTICE), bundled unaltered for the colour network icons only
+#   imessage  Apple Messages AppIcon.icns from macOS 27.0.1, converted to 96x96 PNG in
+#             app/shared/src/desktopMain/resources/io/most/shared/marks/imessage.png
+#             sha256:d6cd229972f2142124eb73da3d970d27efef28a57853ff769681e7f58aa391a7
+# (app/shared/src/androidMain/resources/io/most/shared/marks/bonjour.png, 250x238 RGBA PNG):
+#   bonjour  supplied by the project owner, from https://en.wikipedia.org/wiki/Bonjour_(software)#/media/File:Apple_Bonjour_Icon.tiff
+#            sha256 6e9f4d45aa72a4d3fc77bcfb3cd6b9a29a120428958a1c989493959f03796e09
+#            Wikipedia lists the file as non-free (fair use). Bonjour and the Bonjour logo are
+#            trademarks of Apple Inc.; used to identify the network. The one-colour icons and the
+#            notification icon keep most's own glyph.
+
+# Graph's gazetteer (graph.md "The gazetteer", NOTICE): GeoNames, CC-BY 4.0, compacted by
+# scripts/build-gazetteer.py into core/graph/geo/cities.tsv.gz and countries.tsv.
+#   geonames cities1000.zip   (dump of 2026-12-03)  sha256 92317bfafd30a56e0a0a7de2995ad663d72e0d25d609b891af9f6a6ba9671c00
+#   geonames countryInfo.txt                         sha256 79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04
+#   geonames admin1CodesASCII.txt                    sha256 2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3
+#   https://download.geonames.org/export/dump/
+#   output cities.tsv.gz  sha256 b24e2fb63253712e8bf14eb36abe60371d4fa6e3566f61aaa42cae1caa097c54
+
+# Phone number places (graph.md "Where people live", NOTICE): libphonenumber's offline geocoding
+# data (Apache-2.0, metadata 9.0.32), used as embedded by github.com/nyaruka/phonenumbers v1.8.1,
+# pinned by go.mod and go.sum (core/go.mod). Nothing is downloaded at build or run time.
+
+# KDE Connect (kdeconnect.md "Protocol"): most implements protocol version 8 in Go with the
+# standard library only; nothing is vendored or linked. The behaviour was checked against these
+# commits (GPL; read as reference, no code copied):
+#   kdeconnect-kde      https://invent.kde.org/network/kdeconnect-kde      110ab2f490c875c4bc4c781ec0100b2d70743c84
+#   kdeconnect-android  https://invent.kde.org/network/kdeconnect-android  34fff43ee71d15c239789d230547eda7c2fbfd93
+# most's own IRC connector (irc.md): ergochat/irc-go, from the Ergo server's authors, used
+# unmodified from the Go module proxy (core/go.sum holds its content hash). ISC; its ircevent
+# package (from thoj/go-ircevent) is BSD-3-Clause. It has no dependencies of its own.
+github.com/ergochat/irc-go  v0.7.0  d7165282e8200220568bbab8ec3bb9b445ebaeb3  https://github.com/ergochat/irc-go
+
+# Sender logos (sender-logos.md "Rendering the SVG", "BIMI"): BIMI logos (SVG Tiny PS) are
+# rasterised in Go, never in the app, by these pure-Go libraries (BSD-3-Clause), used unmodified
+# from the Go module proxy (core/go.sum holds their content hashes). Website icons are decoded with
+# the standard library and golang.org/x/image/draw, already in the module graph.
+github.com/srwiley/oksvg    v0.0.0-20221011165216-be6e8873101c  be6e8873101c44443f4a5f471c3e50cbe38bab5e  https://github.com/srwiley/oksvg
+github.com/srwiley/rasterx  v0.0.0-20210519020934-456a8d69b780  456a8d69b780dc66f493b7fc10cf4313a0132221  https://github.com/srwiley/rasterx
+# The mark-certificate roots BIMI evidence must chain to: the Mark Verifying Authorities' published
+# roots (DigiCert, Entrust, GlobalSign, SSL.com), as collected by MVARCS (The Unlicense), embedded
+# unaltered as core/logos/roots/mvarcs.pem.
+#   mvarcs  https://github.com/markcerts/mvarcs  482fffe648b828b4e918812925737fb6feb48ae2  cacert.pem
+#           sha256 b8eeff0b3f0e43bd9c19a13cd0852bb0750290e0eed60fd68a1493fd9de3e8a8
+
+# Steam Android. The local metadata overloads track the published 1.8.0 JAR.
+in.dragonbra:javasteam  1.8.0  7ead3b704575571f78dfb6450370dbe154c1c58b  https://github.com/Longi94/JavaSteam
+# The Android CM WebSocket class uses the upstream OkHttp implementation.
+# JavaSteam OkHttp transport commit a9c0b1778eb1d126a55cefe52cea68f9132dc273

@@ -1,0 +1,871 @@
+mux — third-party notices
+
+mux is free software under the GNU Affero General Public License, version 3 (LICENSE). Its source
+code is at https://github.com/muxmuxmux/mux/releases (mux-source.zip in each release), and the
+app offers it in Settings → About.
+
+The app shows every component below, with its full licence text, in Settings → About → Open-source
+licences. Both lists come from the same generator, deliverable/scripts/gen-licenses.py, run by the
+:android generateLicenses Gradle task on every build:
+
+- the Go modules linked into libmost.so (`go list -deps ./libmost` for android/arm64), each with the
+  licence files of its module;
+- the Android and Kotlin libraries of the release runtime classpath (the AboutLibraries Gradle
+  plugin, from their Maven metadata);
+- the Rust crates of libsignal-ffi, from libsignal's own acknowledgments;
+- the native code, the C code embedded in Go modules, data, models and artwork listed in
+  deliverable/licenses/extra.json, whose texts are in deliverable/licenses/texts.
+
+Licences of note
+----------------
+- The bundled Material Icons font is subset to the 260 glyphs used by LocalSend verification. The subset preserves the original outlines, code points and advances.
+- The mautrix bridges (WhatsApp, Telegram, Meta, Google Messages, LinkedIn, Slack, Signal, Discord,
+  X) and Signal's libsignal (libsignal-ffi) are AGPL-3.0; this is why mux is AGPL-3.0. The bridges' LICENSE.exceptions grant extra rights to Beeper and Element only.
+- The Google Chat connector (github.com/Deniel9204/mautrix-googlechat), a community bridgev2 port of
+  mautrix-googlechat, is AGPL-3.0. It is not a mautrix or Beeper project, and its licence carries no
+  exceptions.
+- go.mau.fi/libsignal is GPL-3.0, which the AGPL-3.0 (section 13) allows to be combined with it.
+- The Android app's cellular call handling (CellularCalls.kt) is adapted from Fossify Phone
+  (https://github.com/FossifyOrg/Phone), GPL-3.0-only, which the AGPL-3.0 (section 13) also allows.
+  Fossify Phone's CallManager credits Chooloo/call_manage.
+- mautrix-go, whatsmeow and go.mau.fi/util are MPL-2.0.
+- ergochat/irc-go, the IRC client of mux's own IRC connector, is ISC; its ircevent package, which
+  descends from thoj/go-ircevent, is BSD-3-Clause.
+- github.com/beeper/poly1305 ships no licence file. It is a fork of golang.org/x/crypto's
+  chacha20poly1305 whose sources carry the Go Authors' BSD-style header, so golang.org/x/crypto's
+  licence is shown for it.
+- Beeper's LINE connector (github.com/beeper/line) is MIT. Its pkg/ltsm package embeds a Go
+  translation (wbc_generated.go) and the initial memory image (mem_init_0_4m.bin) of the LTSM
+  WebAssembly module of LINE's Chrome extension, LINE's own Letter Sealing code. That code is LY
+  Corporation's; the repository's MIT licence covers Beeper's code, and no licence from LY
+  Corporation for the module is known.
+- ML Kit (translation, language identification, barcode scanning, the Gemini Nano prompt API) is
+  not open source: it is under the ML Kit Terms of Service (https://developers.google.com/ml-kit/terms).
+- The BIMI mark-certificate roots in core/logos/roots/mvarcs.pem come from MVARCS
+  (https://github.com/markcerts/mvarcs, The Unlicense): the root certificates the Mark Verifying
+  Authorities (DigiCert, Entrust, GlobalSign, SSL.com) publish. Sender logos are rasterised by
+  github.com/srwiley/oksvg and github.com/srwiley/rasterx (BSD-3-Clause).
+
+Native code
+-----------
+- libsignal-ffi, from Signal's libsignal 0.106.1 (https://github.com/signalapp/libsignal),
+  AGPL-3.0-only, linked into libmost.so, with its Rust crates under their own licences.
+- whisper.cpp 1.9.5 and ggml (https://github.com/ggml-org/whisper.cpp), MIT, in libmost_whisper.so.
+- SQLite (https://www.sqlite.org), public domain, compiled into libmost.so by go-sqlite3.
+- libwebp 1.6.0 (https://chromium.googlesource.com/webm/libwebp), BSD-3-Clause, compiled into
+  libmost.so by go.mau.fi/webp.
+- LLVM libc++ from the Android NDK 27.1, Apache-2.0 WITH LLVM-exception, linked statically.
+- sherpa-onnx 2.0.3 (https://github.com/k2-fsa/sherpa-onnx), Apache-2.0, libsherpa-onnx-jni.so with
+  ONNX Runtime (MIT) linked in statically; not in the F-Droid edition.
+
+Models
+------
+Downloaded on the user's tap; none is in the APK.
+- Whisper speech models (ggml-base-q5_1, ggml-small-q5_1) from huggingface.co/ggerganov/whisper.cpp:
+  OpenAI's Whisper weights, MIT.
+- OPUS-MT translation models opus-mt-mul-en and opus-mt-en-mul by Jörg Tiedemann and the Language
+  Technology Research Group at the University of Helsinki, int8 ONNX exports by Xenova
+  (huggingface.co/Xenova). The Hugging Face model cards state Apache-2.0; the OPUS-MT project also
+  publishes its models under CC-BY 4.0.
+- mux voices for Talk mode, run by sherpa-onnx (above): the Piper voices en_US-kristin-medium and
+  en_US-john-medium by Bryce Beattie (https://brycebeattie.com/files/tts/), trained on public domain
+  LibriVox recordings, public domain, int8 exports by the sherpa-onnx project; and lexicon-en-us.txt
+  by the sherpa-onnx project, generated from CMUdict (BSD-2-Clause) and Misaki (Apache-2.0); its exact
+  provenance is an open upstream question (k2-fsa/sherpa-onnx issue #4230) [unverified].
+- blink-multilingual-64M (huggingface.co/minishlab/blink-multilingual-64M) by Minish, MIT: the
+  static embedding table of suggested replies' Language model, downloaded on Wi-Fi when the user
+  turns it on and trimmed on the device.
+- ML Kit translation models and Gemini Nano, downloaded by Google Play services and AICore, under the
+  ML Kit Terms of Service.
+- Friends' voices (not in the F-Droid edition): Kyutai's Pocket TTS (huggingface.co/kyutai/pocket-tts),
+  CC-BY-4.0, as the int8 ONNX export of the sherpa-onnx project; Silero VAD
+  (github.com/snakers4/silero-vad), MIT; GTCRN (github.com/Xiaobin-Rong/gtcrn), MIT; and 3D-Speaker
+  CAM++ (github.com/modelscope/3D-Speaker), Apache-2.0. Kyutai forbids voice cloning without
+  explicit and lawful consent.
+
+Network marks
+-------------
+The network marks in app/shared/src/commonMain/kotlin/io/most/shared/BrandMarks.kt and the
+notification icons generated from them (app/android/src/main/res/drawable/ic_net_*.xml marked
+"BrandMarks.kt") come from Simple Icons 16.38.1 (https://simpleicons.org,
+https://github.com/simple-icons/simple-icons), released under CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). They are regenerated with
+deliverable/scripts/gen-brand-marks.py and gen-network-icons.py.
+
+The official multi-colour marks in app/shared/src/commonMain/kotlin/io/most/shared/OfficialMarks.kt,
+which the network icons draw, are taken from the brands' own logo files, also regenerated
+with gen-brand-marks.py:
+  Gmail (2020 logo)            https://commons.wikimedia.org/wiki/File:Gmail_icon_(2020).svg
+  Slack (2019 logo)            https://commons.wikimedia.org/wiki/File:Slack_icon_2019.svg
+  Google Messages (2022 icon)  https://commons.wikimedia.org/wiki/File:Google_Messages_icon_(2022).svg
+  Messenger (2020 logo)        https://commons.wikimedia.org/wiki/File:Facebook_Messenger_logo_2020.svg
+  Telegram (paper plane)       https://telegram.org/img/t_logo.svg
+  LinkedIn ([in] tile)         https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg
+  Quick Share (2024 symbol)    https://commons.wikimedia.org/wiki/File:Quickshare.svg
+Slack uses the same octothorpe geometry for its monochrome mark. LinkedIn uses the tile with
+the letters knocked out. Quick Share uses the arrows from the launch mark, listed as public
+domain on Commons. These monochrome treatments are rendered in the UI tint and as Android
+notification masks.
+Instagram's gradient in NetworkColours.kt is taken from
+https://commons.wikimedia.org/wiki/File:Instagram_logo_2016.svg and Telegram's from
+https://telegram.org/img/t_logo.svg. Wikimedia Commons is only where the files were downloaded
+from; the marks are not licensed to mux by their owners. The colour artwork is reproduced as vector paths.
+
+iMessage on macOS uses the Apple Messages app icon (AppIcon.icns from macOS 27.0.1),
+converted to PNG for colour network tiles. Apple owns the mark; mux uses it to identify the
+Messages source.
+
+Bonjour chat's colour icon is Apple's Bonjour mark, the bitmap
+app/shared/src/androidMain/resources/io/most/shared/marks/bonjour.png, bundled unaltered:
+  supplied by the project owner, from
+  https://en.wikipedia.org/wiki/Bonjour_(software)#/media/File:Apple_Bonjour_Icon.tiff
+  sha256 6e9f4d45aa72a4d3fc77bcfb3cd6b9a29a120428958a1c989493959f03796e09
+Wikipedia lists the file as non-free (fair use); it is not licensed to mux. Bonjour and the
+Bonjour logo are trademarks of Apple Inc.; the mark is used only to identify the network.
+
+The marks are trademarks of their respective owners: WhatsApp, Messenger and Instagram (Meta
+Platforms), Telegram (Telegram FZ-LLC), Google Messages, Gmail and Google Chat (Google LLC), Signal (Signal
+Technology Foundation), Discord (Discord Inc.), Reddit (Reddit Inc.), X (X Corp.), GitHub (GitHub
+Inc.), LINE (LY Corporation), Matrix (The Matrix.org Foundation C.I.C.), Slack (Slack Technologies,
+LLC, a Salesforce company), LinkedIn (LinkedIn Corporation), LocalSend (the LocalSend project),
+the XMPP logo (XMPP Standards Foundation) and Bonjour (Apple Inc.). most
+is not affiliated with, sponsored or endorsed by any of them. The marks are used only to show which
+network a message or chat is on.
+
+Bitchat's BIT lettering is traced from its Unlicense app artwork:
+https://github.com/permissionlesstech/bitchat/blob/1e71e626effc7ab9eb61ca7c144de41eafa3a1c6/bitchat/Assets.xcassets/AppIcon.appiconset/icon_256x256.png
+IRC and Bonjour chat use mux glyphs in the one-colour icons. Simple Icons also supplies Steam,
+Google Photos and Google Calendar. iMessage and Apple Photos use mux glyphs.
+KDE Connect uses the official KDE K gear, from the KDE press kit (https://kde.org/stuff/clipart/).
+The LGPL artwork source is retained as brand/kde-k-gear.svg. KDE and the KDE logo are trademarks
+of KDE e.V. and identify the supported KDE software and protocol.
+Outlook is shown with most's own glyph in both the one-colour and the colour icons; Microsoft's
+Outlook logo is not included. Outlook and Microsoft are trademarks of Microsoft Corporation, which
+does not affiliate with, sponsor or endorse most.
+Bonjour chat's one-colour icon and notification icon are a speech bubble with two radio arcs, most's
+own glyph, not Apple's Bonjour logo.
+The app icon is most's own bridge logo.
+
+KDE Connect protocol
+--------------------
+most's KDE Connect device (core/sources/kdeconnect) is written from the KDE Connect protocol,
+version 8, with kdeconnect-kde and kdeconnect-android (GPL-2.0-only or GPL-3.0-only) as the
+reference for its behaviour; no code from them is copied, and it adds no dependency beyond the Go
+standard library. The pinned reference commits are in deps.lock.
+
+Gazetteer
+---------
+Graph's on-device gazetteer (core/graph/geo/cities.tsv.gz and countries.tsv) is derived from
+GeoNames (https://www.geonames.org), cities1000, countryInfo and admin1CodesASCII, licensed under
+the Creative Commons Attribution 4.0 License (https://creativecommons.org/licenses/by/4.0/). It
+was compacted (Latin-script alternate names, rounded coordinates) by
+deliverable/scripts/build-gazetteer.py. Data © GeoNames contributors.
+
+Phone number places
+-------------------
+Graph guesses where people live from their phone numbers' prefixes with libphonenumber's offline
+geocoding data (https://github.com/google/libphonenumber, resources/geocoding, metadata 9.0.32),
+licensed under the Apache License 2.0 and embedded unaltered in the Go module
+github.com/nyaruka/phonenumbers v1.8.1 (MIT). The lookup runs on the device and contacts no host.
+
+Map tiles
+---------
+Graph's map, like location messages, draws OpenStreetMap tiles: © OpenStreetMap contributors,
+data under the Open Database License (https://www.openstreetmap.org/copyright); the tiles'
+cartography is under CC BY-SA 2.0.
+
+Components
+----------
+The full list, written by deliverable/scripts/gen-licenses.py; do not edit by hand. One line each:
+name, version, licence, link.
+
+Go modules in the core (125)
+- filippo.io/age, v1.3.2, BSD-3-Clause, https://pkg.go.dev/filippo.io/age
+- filippo.io/edwards25519, v1.2.0, BSD-3-Clause, https://pkg.go.dev/filippo.io/edwards25519
+- filippo.io/hpke, v0.4.0, BSD-3-Clause, https://pkg.go.dev/filippo.io/hpke
+- github.com/andybalholm/brotli, v1.2.4, MIT, https://github.com/andybalholm/brotli
+- github.com/andybalholm/cascadia, v1.3.4, BSD-2-Clause, https://github.com/andybalholm/cascadia
+- github.com/apache/thrift, v0.25.0, Apache-2.0 AND BSD-2-Clause, https://github.com/apache/thrift
+- github.com/armfazh/h2c-go-ref, v0.0.0-20210215173008-07e12a6f8e0d, BSD-3-Clause, https://github.com/armfazh/h2c-go-ref
+- github.com/armfazh/tozan-ecc, v0.1.3, BSD-3-Clause, https://github.com/armfazh/tozan-ecc
+- github.com/aws/aws-sdk-go, v1.38.20, Apache-2.0, https://github.com/aws/aws-sdk-go
+- github.com/beeper/argo-go, v1.1.2, MIT, https://github.com/beeper/argo-go
+- github.com/beeper/line (github.com/muxmuxmux/line), v0.0.0-20261201170412-2734316a9881, MIT, https://github.com/muxmuxmux/line
+- github.com/beeper/poly1305, v0.0.0-20250815183548-d4eede7bbf3c, BSD-3-Clause, https://github.com/beeper/poly1305
+- github.com/beorn7/perks, v1.0.1, MIT, https://github.com/beorn7/perks
+- github.com/bwesterb/go-ristretto, v1.2.4, MIT, https://github.com/bwesterb/go-ristretto
+- github.com/bwmarrin/discordgo (github.com/muxmuxmux/discordgo), v0.0.0-20261201171334-6a7fc374189c, BSD-3-Clause, https://github.com/muxmuxmux/discordgo
+- github.com/bytemare/cryptotools, v0.0.0-20210309005813-f9985b05742f, MIT, https://github.com/bytemare/cryptotools
+- github.com/bytemare/opaque, v0.0.0-20210310201842-16a10d180656, MIT, https://github.com/bytemare/opaque
+- github.com/bytemare/voprf, v0.0.0-20210221170502-f0af88d24d16, MIT, https://github.com/bytemare/voprf
+- github.com/cenkalti/backoff/v4, v4.3.0, MIT, https://github.com/cenkalti/backoff
+- github.com/cespare/xxhash/v2, v2.3.0, MIT, https://github.com/cespare/xxhash
+- github.com/coder/websocket, v1.8.15, ISC, https://github.com/coder/websocket
+- github.com/coreos/go-systemd/v22, v22.7.0, Apache-2.0, https://github.com/coreos/go-systemd
+- github.com/Deniel9204/mautrix-googlechat, v0.2609.3-0.20261028200540-5eeada18f6ed, AGPL-3.0, https://github.com/Deniel9204/mautrix-googlechat
+- github.com/disintegration/imaging, v1.6.2, MIT, https://github.com/disintegration/imaging
+- github.com/elliotchance/orderedmap/v3, v3.1.0, MIT, https://github.com/elliotchance/orderedmap
+- github.com/emersion/go-imap, v1.2.1, MIT, https://github.com/emersion/go-imap
+- github.com/emersion/go-message, v0.18.2, MIT, https://github.com/emersion/go-message
+- github.com/emersion/go-sasl, v0.0.0-20241020182733-b788ff22d5a6, MIT, https://github.com/emersion/go-sasl
+- github.com/emersion/go-smtp, v0.26.0, MIT, https://github.com/emersion/go-smtp
+- github.com/emersion/go-vcard, v0.0.0-20241024213814-c9703dde27ff, MIT, https://github.com/emersion/go-vcard
+- github.com/ergochat/irc-go, v0.7.0, ISC AND BSD-3-Clause, https://github.com/ergochat/irc-go
+- github.com/flynn/noise, v1.1.0, BSD-3-Clause, https://github.com/flynn/noise
+- github.com/fxamacker/cbor/v2, v2.9.4, MIT, https://github.com/fxamacker/cbor
+- github.com/gabriel-vasile/mimetype, v1.4.16, MIT, https://github.com/gabriel-vasile/mimetype
+- github.com/go-faster/errors, v0.7.1, BSD-3-Clause, https://github.com/go-faster/errors
+- github.com/go-faster/jx, v1.2.0, MIT, https://github.com/go-faster/jx
+- github.com/go-faster/xor, v1.0.0, BSD-3-Clause, https://github.com/go-faster/xor
+- github.com/google/flatbuffers, v25.12.19+incompatible, Apache-2.0, https://github.com/google/flatbuffers
+- github.com/google/go-querystring, v1.2.0, BSD-3-Clause, https://github.com/google/go-querystring
+- github.com/google/uuid, v1.6.0, BSD-3-Clause, https://github.com/google/uuid
+- github.com/gorilla/websocket, v1.5.0, BSD-2-Clause, https://github.com/gorilla/websocket
+- github.com/gotd/ige, v0.2.2, MIT, https://github.com/gotd/ige
+- github.com/gotd/neo, v0.1.5, BSD-3-Clause, https://github.com/gotd/neo
+- github.com/gtank/ristretto255, v0.2.0, BSD-3-Clause, https://github.com/gtank/ristretto255
+- github.com/icholy/digest, v1.2.0, MIT, https://github.com/icholy/digest
+- github.com/imroc/req/v3 (github.com/beeper/req/v3), v3.0.0-20260925135712-b49593750e56, MIT, https://github.com/beeper/req
+- github.com/jmespath/go-jmespath, v0.4.0, Apache-2.0, https://github.com/jmespath/go-jmespath
+- github.com/keplersj/mautrix-xmpp (github.com/muxmuxmux/mautrix-xmpp), v0.2.2-0.20261203141153-7158a2eb3436, MIT, https://github.com/muxmuxmux/mautrix-xmpp
+- github.com/klauspost/compress, v1.20.4, Apache-2.0 AND MIT AND BSD-3-Clause, https://github.com/klauspost/compress
+- github.com/lib/pq, v1.12.3, MIT, https://github.com/lib/pq
+- github.com/mattn/go-colorable, v0.1.15, MIT, https://github.com/mattn/go-colorable
+- github.com/mattn/go-isatty, v0.0.24, MIT, https://github.com/mattn/go-isatty
+- github.com/mattn/go-pointer, v0.0.1, MIT, https://github.com/mattn/go-pointer
+- github.com/mattn/go-sqlite3, v1.14.53, MIT, https://github.com/mattn/go-sqlite3
+- github.com/munnerz/goautoneg, v0.0.0-20191010083416-a7dc8b61c822, BSD-3-Clause, https://github.com/munnerz/goautoneg
+- github.com/nyaruka/phonenumbers, v1.8.1, MIT, https://github.com/nyaruka/phonenumbers
+- github.com/openziti/secretstream, v0.1.53, MIT, https://github.com/openziti/secretstream
+- github.com/petermattis/goid, v0.0.0-20261109124353-7cfa343ad0ab, Apache-2.0, https://github.com/petermattis/goid
+- github.com/prometheus/client_golang, v1.25.0, Apache-2.0, https://github.com/prometheus/client_golang
+- github.com/prometheus/client_model, v0.6.3, Apache-2.0, https://github.com/prometheus/client_model
+- github.com/prometheus/common, v0.72.0, Apache-2.0, https://github.com/prometheus/common
+- github.com/prometheus/procfs, v0.22.0, Apache-2.0, https://github.com/prometheus/procfs
+- github.com/PuerkitoBio/goquery, v1.13.0, BSD-3-Clause, https://github.com/PuerkitoBio/goquery
+- github.com/quic-go/qpack, v0.6.0, MIT, https://github.com/quic-go/qpack
+- github.com/quic-go/quic-go, v0.64.1, MIT, https://github.com/quic-go/quic-go
+- github.com/refraction-networking/utls, v1.8.2, BSD-3-Clause, https://github.com/refraction-networking/utls
+- github.com/rs/xid, v1.6.0, MIT, https://github.com/rs/xid
+- github.com/rs/zerolog, v1.35.1, MIT, https://github.com/rs/zerolog
+- github.com/segmentio/asm, v1.2.1, MIT, https://github.com/segmentio/asm
+- github.com/skip2/go-qrcode, v0.0.0-20200617195104-da1b6568686e, MIT, https://github.com/skip2/go-qrcode
+- github.com/slack-go/slack (github.com/muxmuxmux/slackgo), v0.0.0-20261201170328-18ab758d3203, BSD-2-Clause, https://github.com/muxmuxmux/slackgo
+- github.com/srwiley/oksvg, v0.0.0-20221011165216-be6e8873101c, BSD-3-Clause, https://github.com/srwiley/oksvg
+- github.com/srwiley/rasterx, v0.0.0-20210519020934-456a8d69b780, BSD-3-Clause, https://github.com/srwiley/rasterx
+- github.com/teambition/rrule-go, v1.8.2, MIT, https://github.com/teambition/rrule-go
+- github.com/Teamwork/mailstrip, v0.0.0-20160509132136-e1c70b98b074, MIT, https://github.com/Teamwork/mailstrip
+- github.com/tidwall/gjson, v1.20.0, MIT, https://github.com/tidwall/gjson
+- github.com/tidwall/match, v1.2.0, MIT, https://github.com/tidwall/match
+- github.com/tidwall/pretty, v1.3.0, MIT, https://github.com/tidwall/pretty
+- github.com/tidwall/sjson, v1.2.5, MIT, https://github.com/tidwall/sjson
+- github.com/u2takey/ffmpeg-go, v0.5.0, Apache-2.0, https://github.com/u2takey/ffmpeg-go
+- github.com/u2takey/go-utils, v0.3.1, Apache-2.0, https://github.com/u2takey/go-utils
+- github.com/vektah/gqlparser/v2, v2.5.27, MIT, https://github.com/vektah/gqlparser
+- github.com/vmihailenco/msgpack/v5, v5.2.0, BSD-2-Clause, https://github.com/vmihailenco/msgpack
+- github.com/vmihailenco/tagparser/v2, v2.0.0, BSD-2-Clause, https://github.com/vmihailenco/tagparser
+- github.com/x448/float16, v0.8.4, MIT, https://github.com/x448/float16
+- github.com/yuin/goldmark, v1.8.7, MIT, https://github.com/yuin/goldmark
+- Go standard library and runtime, 1.27.3, BSD-3-Clause, https://go.dev
+- go.mau.fi/libsignal, v0.2.3, GPL-3.0, https://pkg.go.dev/go.mau.fi/libsignal
+- go.mau.fi/mautrix-discord, v0.7.6-0.20261123104031-c0ade76546d2, AGPL-3.0, https://github.com/mautrix/discord
+- go.mau.fi/mautrix-gmessages, v0.2611.0, AGPL-3.0, https://github.com/mautrix/gmessages
+- go.mau.fi/mautrix-linkedin (github.com/muxmuxmux/linkedin), v0.2611.1-0.20261202174305-fe935a0e060b, AGPL-3.0, https://github.com/muxmuxmux/linkedin
+- go.mau.fi/mautrix-meta (github.com/muxmuxmux/meta), v0.2611.1-0.20261203125355-aa5b29fe9178, AGPL-3.0, https://github.com/muxmuxmux/meta
+- go.mau.fi/mautrix-signal (github.com/muxmuxmux/signal), v0.2611.1-0.20261202192907-c6699245a66e, AGPL-3.0, https://github.com/muxmuxmux/signal
+- go.mau.fi/mautrix-slack (github.com/muxmuxmux/slack), v0.2611.1-0.20261202212937-b541e123f733, AGPL-3.0, https://github.com/muxmuxmux/slack
+- go.mau.fi/mautrix-telegram (github.com/muxmuxmux/telegram), v0.2611.1-0.20261203140902-1c379c113b43, AGPL-3.0, https://github.com/muxmuxmux/telegram
+- go.mau.fi/mautrix-twitter (github.com/muxmuxmux/twitter), v0.2609.1-0.20261202202543-5d5eb21baeb4, AGPL-3.0, https://github.com/muxmuxmux/twitter
+- go.mau.fi/mautrix-whatsapp, v0.2611.0, AGPL-3.0, https://github.com/mautrix/whatsapp
+- go.mau.fi/util, v0.11.1, MPL-2.0, https://github.com/mautrix/go-util
+- go.mau.fi/webp, v0.3.0, BSD-3-Clause, https://pkg.go.dev/go.mau.fi/webp
+- go.mau.fi/whatsmeow, v0.0.0-20261116172437-19d61352436f, MPL-2.0, https://github.com/tulir/whatsmeow
+- go.mau.fi/zeroconfig, v0.2.0, MPL-2.0, https://pkg.go.dev/go.mau.fi/zeroconfig
+- go.mau.fi/zerozap, v0.1.2, MPL-2.0, https://pkg.go.dev/go.mau.fi/zerozap
+- go.opentelemetry.io/otel, v1.47.0, Apache-2.0 AND BSD-3-Clause, https://pkg.go.dev/go.opentelemetry.io/otel
+- go.opentelemetry.io/otel/trace, v1.47.0, Apache-2.0 AND BSD-3-Clause, https://pkg.go.dev/go.opentelemetry.io/otel/trace
+- go.uber.org/atomic, v1.12.0, MIT, https://pkg.go.dev/go.uber.org/atomic
+- go.uber.org/multierr, v1.11.0, MIT, https://pkg.go.dev/go.uber.org/multierr
+- go.uber.org/zap, v1.28.0, MIT, https://pkg.go.dev/go.uber.org/zap
+- golang.org/x/crypto, v0.59.0, BSD-3-Clause, https://go.googlesource.com/crypto
+- golang.org/x/exp, v0.0.0-20261113113407-e3970619a1a4, BSD-3-Clause, https://go.googlesource.com/exp
+- golang.org/x/image, v0.48.0, BSD-3-Clause, https://go.googlesource.com/image
+- golang.org/x/net, v0.62.0, BSD-3-Clause, https://go.googlesource.com/net
+- golang.org/x/sync, v0.25.0, BSD-3-Clause, https://go.googlesource.com/sync
+- golang.org/x/sys, v0.50.0, BSD-3-Clause, https://go.googlesource.com/sys
+- golang.org/x/text, v0.44.0, BSD-3-Clause, https://go.googlesource.com/text
+- google.golang.org/genproto/googleapis/rpc, v0.0.0-20260817212433-ac3dfec99bb1, Apache-2.0, https://pkg.go.dev/google.golang.org/genproto/googleapis/rpc
+- google.golang.org/grpc, v1.85.0, Apache-2.0, https://pkg.go.dev/google.golang.org/grpc
+- google.golang.org/protobuf, v1.36.12, BSD-3-Clause, https://pkg.go.dev/google.golang.org/protobuf
+- gopkg.in/natefinch/lumberjack.v2, v2.2.1, MIT, https://pkg.go.dev/gopkg.in/natefinch/lumberjack.v2
+- gopkg.in/yaml.v3, v3.0.1, Apache-2.0 AND MIT, https://pkg.go.dev/gopkg.in/yaml.v3
+- maunium.net/go/mautrix, v0.33.0, MPL-2.0, https://github.com/mautrix/go
+- mellium.im/reader, v0.1.0, BSD-2-Clause, https://pkg.go.dev/mellium.im/reader
+- mellium.im/sasl, v0.3.2, BSD-2-Clause, https://codeberg.org/mellium/sasl
+- mellium.im/xmlstream, v0.15.4, BSD-2-Clause AND BSD-3-Clause, https://codeberg.org/mellium/xmlstream
+- mellium.im/xmpp, v0.23.0, BSD-2-Clause AND BSD-3-Clause, https://codeberg.org/mellium/xmpp
+- rsc.io/qr, v0.2.0, BSD-3-Clause, https://pkg.go.dev/rsc.io/qr
+
+Android and Kotlin libraries (177)
+- Activity, 1.10.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/activity#1.10.1
+- Activity Compose, 1.10.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/activity#1.10.1
+- Activity Kotlin Extensions, 1.10.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/activity#1.10.1
+- Android AppCompat Library, 1.6.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/appcompat#1.6.1
+- Android Arch-Common, 2.2.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0
+- Android Arch-Runtime, 2.2.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/arch-core#2.2.0
+- Android Graphics Path, 1.0.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/graphics#1.0.1
+- Android Resource Inspection - Annotations, 1.0.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/resourceinspection#1.0.1
+- Android Resources Library, 1.6.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/appcompat#1.6.1
+- Android Tracing, 1.2.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0
+- Android Tracing Runtime Kotlin Extensions, 1.2.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/tracing#1.2.0
+- AndroidX Autofill, 1.0.0, Apache-2.0, https://developer.android.com/jetpack/androidx
+- AndroidX Futures, 1.1.0, Apache-2.0, https://developer.android.com/topic/libraries/architecture/index.html
+- AndroidX Futures Kotlin Extensions, 1.1.0, Apache-2.0, https://developer.android.com/topic/libraries/architecture/index.html
+- androidx.core:core-viewtree, 1.0.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/core#1.0.0
+- androidx.customview:poolingcontainer, 1.0.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/customview#1.0.0
+- Annotation, 1.9.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/annotation#1.9.1
+- Annotation, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Apache Commons Lang, 3.20.0, Apache-2.0, https://commons.apache.org/proper/commons-lang/
+- atomicfu, 0.23.2, Apache-2.0, https://github.com/Kotlin/kotlinx.atomicfu
+- AutoValue Annotations, 1.6.3, Apache-2.0, https://github.com/google/auto/auto-value-parent/auto-value-annotations
+- barcode-scanning, 17.3.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/barcode-scanning
+- barcode-scanning-common, 17.0.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/barcode-scanning-common
+- Browser, 1.10.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/browser#1.10.0
+- Camera Core, 1.4.2, Apache-2.0 OR BSD License, https://developer.android.com/jetpack/androidx/releases/camera#1.4.2
+- Camera Lifecycle, 1.4.2, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/camera#1.4.2
+- Camera Video, 1.4.2, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/camera#1.4.2
+- Camera View, 1.4.2, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/camera#1.4.2
+- Camera2, 1.4.2, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/camera#1.4.2
+- Checker Qual, 3.12.0, MIT, https://checkerframework.org
+- collections, 1.5.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/collection#1.5.0
+- collections, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Collections Kotlin Extensions, 1.5.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/collection#1.5.0
+- common, 18.11.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/common
+- Compose Animation, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Animation, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-animation#1.9.4
+- Compose Animation Core, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Animation Core, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-animation#1.9.4
+- Compose Foundation, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Foundation, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.9.4
+- Compose Geometry, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Geometry, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compose Graphics, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Graphics, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compose Layouts, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Layouts, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-foundation#1.9.4
+- Compose Material Ripple, 1.9.1, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Material Ripple, 1.9.3, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-material#1.9.3
+- Compose Material3 Components, 1.4.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-material3#1.4.0
+- Compose Material3 Components, 1.9.0, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Multiplatform BackHandler, 1.9.1, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Runtime, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Runtime, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.4
+- Compose Runtime Annotation, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.4
+- Compose Saveable, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Saveable, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-runtime#1.9.4
+- Compose UI, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compose UI primitives, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose UI Text, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose UI Text, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compose Unit, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Unit, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compose Util, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Compose Util, 1.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/compose-ui#1.9.4
+- Compottie, 2.0.2, MIT, https://github.com/alexzhirkevich/compottie
+- Core, 1.16.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/core#1.16.0
+- Core Kotlin Extensions, 1.16.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/core#1.16.0
+- Emoji2, 1.4.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/emoji2#1.4.0
+- Emoji2 Views Helper, 1.4.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/emoji2#1.4.0
+- error-prone annotations, 2.7.1, Apache-2.0, http://nexus.sonatype.org/oss-repository-hosting.html/error_prone_parent/error_prone_annotations
+- Experimental annotation, 1.4.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/annotation#1.4.1
+- face-detection, 16.1.7, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/face-detection
+- FindBugs-jsr305, 3.0.2, Apache-2.0, http://findbugs.sourceforge.net/
+- firebase-annotations, 16.0.0, Apache-2.0, https://mvnrepository.com/artifact/com.google.firebase/firebase-annotations
+- firebase-components, 16.1.0, Apache-2.0, https://mvnrepository.com/artifact/com.google.firebase/firebase-components
+- firebase-encoders, 16.1.0, Apache-2.0, https://mvnrepository.com/artifact/com.google.firebase/firebase-encoders
+- firebase-encoders-json, 17.1.0, Apache-2.0, https://mvnrepository.com/artifact/com.google.firebase/firebase-encoders-json
+- Fossify Phone (call handling, adapted), eb1d3859d2c060329a63bb8e8e2a5ccd2897b5ff, GPL-3.0-only, https://github.com/FossifyOrg/Phone
+- genai-common, 1.0.0-beta4, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/genai-common
+- genai-prompt, 1.0.0-beta4, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/genai-prompt
+- genai-schema, 1.0.0-alpha1, ASDKL, https://mvnrepository.com/artifact/com.google.mlkit/genai-schema
+- Guava InternalFutureFailureAccess and InternalFutures, 1.0.1, Apache-2.0, https://github.com/google/guava/failureaccess
+- Guava ListenableFuture only, 9999.0-empty-to-avoid-conflict-with-guava, Apache-2.0, https://github.com/google/guava/listenablefuture
+- Guava: Google Core Libraries for Java, 31.0.1-jre, Apache-2.0, https://github.com/google/guava
+- image, 1.0.0-beta1, ASDKL, https://mvnrepository.com/artifact/com.google.android.odml/image
+- J2ObjC Annotations, 1.3, Apache-2.0, https://github.com/google/j2objc/
+- JavaSteam, 1.8.0, MIT, https://github.com/Longi94/JavaSteam
+- javax.inject, 1, Apache-2.0, http://code.google.com/p/atinject/
+- JetBrains Java Annotations, 23.0.0, Apache-2.0, https://github.com/JetBrains/java-annotations
+- JSpecify annotations, 1.0.0, Apache-2.0, http://jspecify.org/
+- Keight, 0.0.04, MIT, https://github.com/alexzhirkevich/keight
+- Kotlin Stdlib, 2.3.21, Apache-2.0, https://kotlinlang.org/
+- Kotlin Stdlib Common, 2.3.21, Apache-2.0, https://kotlinlang.org/
+- Kotlin Stdlib Jdk7, 1.8.0, Apache-2.0, https://kotlinlang.org/
+- kotlinx-coroutines-android, 1.10.2, Apache-2.0, https://github.com/Kotlin/kotlinx.coroutines
+- kotlinx-coroutines-core, 1.10.2, Apache-2.0, https://github.com/Kotlin/kotlinx.coroutines
+- kotlinx-coroutines-guava, 1.10.2, Apache-2.0, https://github.com/Kotlin/kotlinx.coroutines
+- kotlinx-coroutines-reactive, 1.10.2, Apache-2.0, https://github.com/Kotlin/kotlinx.coroutines
+- kotlinx-coroutines-slf4j, 1.10.2, Apache-2.0, https://github.com/Kotlin/kotlinx.coroutines
+- kotlinx-datetime, 0.7.1, Apache-2.0, https://github.com/Kotlin/kotlinx-datetime
+- kotlinx-io-bytestring, 0.8.0, Apache-2.0, https://github.com/Kotlin/kotlinx-io
+- kotlinx-io-core, 0.8.0, Apache-2.0, https://github.com/Kotlin/kotlinx-io
+- kotlinx-serialization-core, 1.9.0, Apache-2.0, https://github.com/Kotlin/kotlinx.serialization
+- kotlinx-serialization-json, 1.9.0, Apache-2.0, https://github.com/Kotlin/kotlinx.serialization
+- ktor-client-cio, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-client-core, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-client-websockets, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-events, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-http, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-http-cio, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-io, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-network, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-network-tls, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-serialization, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-sse, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-utils, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-websocket-serialization, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- ktor-websockets, 3.3.3, Apache-2.0, https://github.com/ktorio/ktor
+- language-id, 17.0.6, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/language-id
+- language-id-common, 16.1.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/language-id-common
+- Lifecycle Kotlin Extensions, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle LiveData, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle LiveData Core, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle Process, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle Runtime, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle Runtime, 2.9.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Lifecycle Runtime Compose, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle Runtime Compose, 2.9.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Lifecycle ViewModel, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle ViewModel, 2.9.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Lifecycle ViewModel Kotlin Extensions, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle ViewModel with SavedState, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle ViewModel with SavedState, 2.9.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Lifecycle-Common, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- Lifecycle-Common, 2.9.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Lifecycle-Common for Java 8, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- LiveData Core Kotlin Extensions, 2.9.4, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/lifecycle#2.9.4
+- okhttp, 5.3.2, Apache-2.0, https://square.github.io/okhttp/
+- okhttp-coroutines, 5.3.2, Apache-2.0, https://square.github.io/okhttp/
+- okio, 3.16.4, Apache-2.0, https://github.com/square/okio/
+- onnx-runtime, 1.32.0, MIT, https://microsoft.github.io/onnxruntime/
+- OWASP Java HTML Sanitizer, 20261110.1, Apache-2.0 OR BSD-2-Clause, https://github.com/OWASP/java-html-sanitizer
+- play-services-base, 18.5.0, ASDKL, https://mvnrepository.com/artifact/com.google.android.gms/play-services-base
+- play-services-basement, 18.9.0, ASDKL, https://mvnrepository.com/artifact/com.google.android.gms/play-services-basement
+- play-services-mlkit-barcode-scanning, 18.3.1, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.android.gms/play-services-mlkit-barcode-scanning
+- play-services-mlkit-face-detection, 17.1.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.android.gms/play-services-mlkit-face-detection
+- play-services-tasks, 18.2.0, ASDKL, https://mvnrepository.com/artifact/com.google.android.gms/play-services-tasks
+- Profile Installer, 1.4.1, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/profileinstaller#1.4.1
+- Protocol Buffers [Core], 4.31.1, BSD-3-Clause, https://developers.google.com/protocol-buffers/protobuf-java/
+- reactive-streams, 1.0.3, CC0-1.0, http://www.reactive-streams.org/
+- Resources for Compose JB, 1.9.3, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Saved State, 1.3.3, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/savedstate#1.3.3
+- Saved State, 1.3.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- Saved State Compose, 1.3.3, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/savedstate#1.3.3
+- Saved State Compose, 1.3.6, Apache-2.0, https://github.com/JetBrains/compose-jb
+- SavedState Kotlin Extensions, 1.3.3, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/savedstate#1.3.3
+- SLF4J API Module, 2.0.17, MIT, http://www.slf4j.org
+- Startup Runtime, 1.2.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/startup#1.2.0
+- Support AnimatedVectorDrawable, 1.1.0, Apache-2.0, https://developer.android.com/jetpack/androidx
+- Support Cursor Adapter, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- Support Custom View, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- Support Drawer Layout, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- Support ExifInterface, 1.3.2, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/exifinterface#1.3.2
+- Support fragment, 1.3.6, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/fragment#1.3.6
+- Support Interpolators, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- Support loader, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- Support VectorDrawable, 1.1.0, Apache-2.0, https://developer.android.com/jetpack/androidx
+- Support View Pager, 1.0.0, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- translate, 17.0.3, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/translate
+- transport-api, 2.2.1, Apache-2.0, https://mvnrepository.com/artifact/com.google.android.datatransport/transport-api
+- transport-backend-cct, 2.3.3, Apache-2.0, https://mvnrepository.com/artifact/com.google.android.datatransport/transport-backend-cct
+- transport-runtime, 2.2.6, Apache-2.0, https://mvnrepository.com/artifact/com.google.android.datatransport/transport-runtime
+- VersionedParcelable, 1.1.1, Apache-2.0, http://developer.android.com/tools/extras/support-library.html
+- vision-common, 17.3.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/vision-common
+- vision-interfaces, 16.3.0, ML Kit Terms of Service, https://mvnrepository.com/artifact/com.google.mlkit/vision-interfaces
+- WebKit, 1.14.0, Apache-2.0, https://developer.android.com/jetpack/androidx/releases/webkit#1.14.0
+- ZXing Core, 3.5.3, Apache-2.0, https://github.com/zxing/zxing/core
+
+Native libraries (6)
+- libsignal-ffi (libsignal), 0.106.1, AGPL-3.0-only, https://github.com/signalapp/libsignal
+- libwebp, 1.6.0, BSD-3-Clause, https://chromium.googlesource.com/webm/libwebp
+- LLVM libc++ (Android NDK 27.1), 27.1.12297006, Apache-2.0 WITH LLVM-exception, https://libcxx.llvm.org
+- sherpa-onnx, 2.0.3, Apache-2.0, https://github.com/k2-fsa/sherpa-onnx
+- SQLite, 3.54.1, blessing (public domain), https://www.sqlite.org
+- whisper.cpp and ggml, 1.9.5, MIT, https://github.com/ggml-org/whisper.cpp
+
+Rust crates in libsignal-ffi (351)
+- addr2line, 0.25.1, MIT, https://crates.io/crates/addr2line/0.25.1
+- adler2, 2.0.1, MIT, https://crates.io/crates/adler2/2.0.1
+- aead, 0.6.1, MIT, https://crates.io/crates/aead/0.6.1
+- aes, 0.9.1, MIT, https://crates.io/crates/aes/0.9.1
+- aes-gcm-siv, 0.12.0, MIT, https://crates.io/crates/aes-gcm-siv/0.12.0
+- aho-corasick, 1.1.4, MIT, https://crates.io/crates/aho-corasick/1.1.4
+- android_system_properties, 0.1.5, MIT, https://crates.io/crates/android_system_properties/0.1.5
+- anyhow, 1.0.103, MIT, https://crates.io/crates/anyhow/1.0.103
+- argon2, 0.5.3, MIT, https://crates.io/crates/argon2/0.5.3
+- arrayvec, 0.7.8, MIT, https://crates.io/crates/arrayvec/0.7.8
+- asn1, 0.24.1, BSD-3-Clause, https://crates.io/crates/asn1/0.24.1
+- asn1_derive, 0.24.1, BSD-3-Clause, https://crates.io/crates/asn1_derive/0.24.1
+- assert_matches, 1.5.0, MIT, https://crates.io/crates/assert_matches/1.5.0
+- async-compression, 0.4.42, MIT, https://crates.io/crates/async-compression/0.4.42
+- async-trait, 0.1.89, MIT, https://crates.io/crates/async-trait/0.1.89
+- atomic-take, 1.1.0, MIT, https://crates.io/crates/atomic-take/1.1.0
+- atomic-waker, 1.1.2, MIT, https://crates.io/crates/atomic-waker/1.1.2
+- attest, AGPL-3.0, https://crates.io/crates/attest
+- auto_enums, 0.8.9, MIT, https://crates.io/crates/auto_enums/0.8.9
+- autocfg, 1.5.1, MIT, https://crates.io/crates/autocfg/1.5.1
+- backtrace, 0.3.76, MIT, https://crates.io/crates/backtrace/0.3.76
+- base64, 0.22.1, MIT, https://crates.io/crates/base64/0.22.1
+- base64ct, 1.8.3, MIT, https://crates.io/crates/base64ct/1.8.3
+- bincode, 1.3.3, MIT, https://crates.io/crates/bincode/1.3.3
+- bindgen, 0.72.1, BSD-3-Clause, https://crates.io/crates/bindgen/0.72.1
+- bitflags, 2.13.0, MIT, https://crates.io/crates/bitflags/2.13.0
+- bitstream-io, 1.10.0, MIT, https://crates.io/crates/bitstream-io/1.10.0
+- blake2, 0.10.6, MIT, https://crates.io/crates/blake2/0.10.6
+- block-buffer, 0.10.4, MIT, https://crates.io/crates/block-buffer/0.10.4
+- block-buffer, 0.12.1, MIT, https://crates.io/crates/block-buffer/0.12.1
+- block-padding, 0.4.2, MIT, https://crates.io/crates/block-padding/0.4.2
+- boring, 5.3.0, Apache-2.0, https://crates.io/crates/boring/5.3.0
+- boring-sys, 5.3.0, Apache-2.0 AND BSD-3-Clause, https://crates.io/crates/boring-sys/5.3.0
+- boring-sys, 5.3.0, MIT, https://crates.io/crates/boring-sys/5.3.0
+- bytes, 1.12.0, MIT, https://crates.io/crates/bytes/1.12.0
+- cbc, 0.2.1, MIT, https://crates.io/crates/cbc/0.2.1
+- cc, 1.2.66, MIT, https://crates.io/crates/cc/1.2.66
+- cexpr, 0.6.0, MIT, https://crates.io/crates/cexpr/0.6.0
+- cfg-if, 1.0.4, MIT, https://crates.io/crates/cfg-if/1.0.4
+- chacha20, 0.10.2, MIT, https://crates.io/crates/chacha20/0.10.2
+- chacha20poly1305, 0.11.0, MIT, https://crates.io/crates/chacha20poly1305/0.11.0
+- chrono, 0.4.45, MIT, https://crates.io/crates/chrono/0.4.45
+- cipher, 0.5.2, MIT, https://crates.io/crates/cipher/0.5.2
+- clang-sys, 1.8.1, Apache-2.0, https://crates.io/crates/clang-sys/1.8.1
+- cmake, 0.1.58, MIT, https://crates.io/crates/cmake/0.1.58
+- cmov, 0.5.4, MIT, https://crates.io/crates/cmov/0.5.4
+- combine, 4.6.7, MIT, https://crates.io/crates/combine/4.6.7
+- compression-codecs, 0.4.38, MIT, https://crates.io/crates/compression-codecs/0.4.38
+- compression-core, 0.4.32, MIT, https://crates.io/crates/compression-core/0.4.32
+- const-oid, 0.10.2, MIT, https://crates.io/crates/const-oid/0.10.2
+- const-str, 1.1.0, MIT, https://crates.io/crates/const-str/1.1.0
+- convert_case, 0.10.0, MIT, https://crates.io/crates/convert_case/0.10.0
+- cpubits, 0.1.1, MIT, https://crates.io/crates/cpubits/0.1.1
+- cpufeatures, 0.2.17, MIT, https://crates.io/crates/cpufeatures/0.2.17
+- cpufeatures, 0.3.0, MIT, https://crates.io/crates/cpufeatures/0.3.0
+- crc32fast, 1.5.0, MIT, https://crates.io/crates/crc32fast/1.5.0
+- crossbeam-deque, 0.8.7, MIT, https://crates.io/crates/crossbeam-deque/0.8.7
+- crossbeam-epoch, 0.9.20, MIT, https://crates.io/crates/crossbeam-epoch/0.9.20
+- crossbeam-utils, 0.8.22, MIT, https://crates.io/crates/crossbeam-utils/0.8.22
+- crypto-common, 0.1.7, MIT, https://crates.io/crates/crypto-common/0.1.7
+- crypto-common, 0.2.2, MIT, https://crates.io/crates/crypto-common/0.2.2
+- ctr, 0.10.1, MIT, https://crates.io/crates/ctr/0.10.1
+- ctutils, 0.4.5, MIT, https://crates.io/crates/ctutils/0.4.5
+- curve25519-dalek, 5.0.0, BSD-3-Clause, https://crates.io/crates/curve25519-dalek/5.0.0
+- curve25519-dalek, 5.0.0, BSD-3-Clause, https://crates.io/crates/curve25519-dalek/5.0.0
+- curve25519-dalek, 5.0.0, MIT, https://crates.io/crates/curve25519-dalek/5.0.0
+- curve25519-dalek-derive, 0.1.1, MIT, https://crates.io/crates/curve25519-dalek-derive/0.1.1
+- darling, 0.20.11, MIT, https://crates.io/crates/darling/0.20.11
+- darling, 0.23.0, MIT, https://crates.io/crates/darling/0.23.0
+- darling_core, 0.20.11, MIT, https://crates.io/crates/darling_core/0.20.11
+- darling_core, 0.23.0, MIT, https://crates.io/crates/darling_core/0.23.0
+- darling_macro, 0.20.11, MIT, https://crates.io/crates/darling_macro/0.20.11
+- darling_macro, 0.23.0, MIT, https://crates.io/crates/darling_macro/0.23.0
+- data-encoding, 2.11.0, MIT, https://crates.io/crates/data-encoding/2.11.0
+- data-encoding-macro, 0.1.20, MIT, https://crates.io/crates/data-encoding-macro/0.1.20
+- data-encoding-macro-internal, 0.1.18, MIT, https://crates.io/crates/data-encoding-macro-internal/0.1.18
+- derive-where, 1.6.1, MIT, https://crates.io/crates/derive-where/1.6.1
+- derive_builder, 0.20.2, MIT, https://crates.io/crates/derive_builder/0.20.2
+- derive_builder_core, 0.20.2, MIT, https://crates.io/crates/derive_builder_core/0.20.2
+- derive_builder_macro, 0.20.2, MIT, https://crates.io/crates/derive_builder_macro/0.20.2
+- derive_more, 2.1.1, MIT, https://crates.io/crates/derive_more/2.1.1
+- derive_more-impl, 2.1.1, MIT, https://crates.io/crates/derive_more-impl/2.1.1
+- derive_utils, 0.15.1, MIT, https://crates.io/crates/derive_utils/0.15.1
+- device-transfer, AGPL-3.0, https://crates.io/crates/device-transfer
+- digest, 0.10.7, MIT, https://crates.io/crates/digest/0.10.7
+- digest, 0.11.3, MIT, https://crates.io/crates/digest/0.11.3
+- displaydoc, 0.2.6, MIT, https://crates.io/crates/displaydoc/0.2.6
+- downcast-rs, 2.0.2, MIT, https://crates.io/crates/downcast-rs/2.0.2
+- dyn-clonable, 0.9.2, MIT, https://crates.io/crates/dyn-clonable/0.9.2
+- dyn-clonable-impl, 0.9.2, MIT, https://crates.io/crates/dyn-clonable-impl/0.9.2
+- dyn-clone, 1.0.20, MIT, https://crates.io/crates/dyn-clone/1.0.20
+- ed25519, 3.0.0, MIT, https://crates.io/crates/ed25519/3.0.0
+- ed25519-dalek, 3.0.0, BSD-3-Clause, https://crates.io/crates/ed25519-dalek/3.0.0
+- either, 1.16.0, MIT, https://crates.io/crates/either/1.16.0
+- equivalent, 1.0.2, MIT, https://crates.io/crates/equivalent/1.0.2
+- errno, 0.3.14, MIT, https://crates.io/crates/errno/0.3.14
+- fastrand, 2.4.1, MIT, https://crates.io/crates/fastrand/2.4.1
+- find-msvc-tools, 0.1.9, MIT, https://crates.io/crates/find-msvc-tools/0.1.9
+- fixedbitset, 0.5.7, MIT, https://crates.io/crates/fixedbitset/0.5.7
+- flate2, 1.1.9, MIT, https://crates.io/crates/flate2/1.1.9
+- fnv, 1.0.7, MIT, https://crates.io/crates/fnv/1.0.7
+- foldhash, 0.1.5, See licence text, https://crates.io/crates/foldhash/0.1.5
+- foreign-types, 0.5.0, MIT, https://crates.io/crates/foreign-types/0.5.0
+- foreign-types-macros, 0.2.3, MIT, https://crates.io/crates/foreign-types-macros/0.2.3
+- foreign-types-shared, 0.3.1, MIT, https://crates.io/crates/foreign-types-shared/0.3.1
+- fs_extra, 1.3.0, MIT, https://crates.io/crates/fs_extra/1.3.0
+- fslock, 0.2.1, MIT, https://crates.io/crates/fslock/0.2.1
+- futures, 0.3.32, MIT, https://crates.io/crates/futures/0.3.32
+- futures-channel, 0.3.32, MIT, https://crates.io/crates/futures-channel/0.3.32
+- futures-core, 0.3.32, MIT, https://crates.io/crates/futures-core/0.3.32
+- futures-executor, 0.3.32, MIT, https://crates.io/crates/futures-executor/0.3.32
+- futures-io, 0.3.32, MIT, https://crates.io/crates/futures-io/0.3.32
+- futures-macro, 0.3.32, MIT, https://crates.io/crates/futures-macro/0.3.32
+- futures-sink, 0.3.32, MIT, https://crates.io/crates/futures-sink/0.3.32
+- futures-task, 0.3.32, MIT, https://crates.io/crates/futures-task/0.3.32
+- futures-util, 0.3.32, MIT, https://crates.io/crates/futures-util/0.3.32
+- generic-array, 0.14.7, MIT, https://crates.io/crates/generic-array/0.14.7
+- getrandom, 0.2.17, MIT, https://crates.io/crates/getrandom/0.2.17
+- getrandom, 0.3.4, MIT, https://crates.io/crates/getrandom/0.3.4
+- getrandom, 0.4.3, MIT, https://crates.io/crates/getrandom/0.4.3
+- ghash, 0.6.0, MIT, https://crates.io/crates/ghash/0.6.0
+- gimli, 0.32.3, MIT, https://crates.io/crates/gimli/0.32.3
+- glob, 0.3.3, MIT, https://crates.io/crates/glob/0.3.3
+- h2, 0.4.16, MIT, https://crates.io/crates/h2/0.4.16
+- hashbrown, 0.15.5, MIT, https://crates.io/crates/hashbrown/0.15.5
+- hashbrown, 0.17.1, MIT, https://crates.io/crates/hashbrown/0.17.1
+- hax-lib, 0.3.7, Apache-2.0, https://crates.io/crates/hax-lib/0.3.7
+- hax-lib-macros, 0.3.7, Apache-2.0, https://crates.io/crates/hax-lib-macros/0.3.7
+- heck, 0.5.0, MIT, https://crates.io/crates/heck/0.5.0
+- hex, 0.4.3, MIT, https://crates.io/crates/hex/0.4.3
+- hkdf, 0.13.0, MIT, https://crates.io/crates/hkdf/0.13.0
+- hmac, 0.13.0, MIT, https://crates.io/crates/hmac/0.13.0
+- home, 0.5.12, MIT, https://crates.io/crates/home/0.5.12
+- hpke-rs, 0.7.0, MPL-2.0, https://crates.io/crates/hpke-rs/0.7.0
+- hpke-rs-crypto, 0.7.0, MPL-2.0, https://crates.io/crates/hpke-rs-crypto/0.7.0
+- http, 1.4.2, MIT, https://crates.io/crates/http/1.4.2
+- http-body, 1.0.1, MIT, https://crates.io/crates/http-body/1.0.1
+- http-body-util, 0.1.3, MIT, https://crates.io/crates/http-body-util/0.1.3
+- httparse, 1.10.1, MIT, https://crates.io/crates/httparse/1.10.1
+- httpdate, 1.0.3, MIT, https://crates.io/crates/httpdate/1.0.3
+- hybrid-array, 0.4.13, MIT, https://crates.io/crates/hybrid-array/0.4.13
+- hyper, 1.10.1, MIT, https://crates.io/crates/hyper/1.10.1
+- hyper-util, 0.1.20, MIT, https://crates.io/crates/hyper-util/0.1.20
+- iana-time-zone, 0.1.65, MIT, https://crates.io/crates/iana-time-zone/0.1.65
+- ident_case, 1.0.1, MIT, https://crates.io/crates/ident_case/1.0.1
+- indexmap, 2.14.0, MIT, https://crates.io/crates/indexmap/2.14.0
+- inout, 0.2.2, MIT, https://crates.io/crates/inout/0.2.2
+- intmap, 3.1.3, MIT, https://crates.io/crates/intmap/3.1.3
+- itertools, 0.13.0, MIT, https://crates.io/crates/itertools/0.13.0
+- itertools, 0.14.0, MIT, https://crates.io/crates/itertools/0.14.0
+- itertools, 0.15.0, MIT, https://crates.io/crates/itertools/0.15.0
+- itoa, 1.0.18, MIT, https://crates.io/crates/itoa/1.0.18
+- jni, 0.22.4, MIT, https://crates.io/crates/jni/0.22.4
+- jni-macros, 0.22.4, MIT, https://crates.io/crates/jni-macros/0.22.4
+- jni-sys, 0.4.1, MIT, https://crates.io/crates/jni-sys/0.4.1
+- jni-sys-macros, 0.4.1, MIT, https://crates.io/crates/jni-sys-macros/0.4.1
+- libc, 0.2.186, MIT, https://crates.io/crates/libc/0.2.186
+- libcrux-hacl-rs, 0.0.5, Apache-2.0, https://crates.io/crates/libcrux-hacl-rs/0.0.5
+- libcrux-hmac, 0.0.8, Apache-2.0, https://crates.io/crates/libcrux-hmac/0.0.8
+- libcrux-intrinsics, 0.0.8, Apache-2.0, https://crates.io/crates/libcrux-intrinsics/0.0.8
+- libcrux-macros, 0.0.3, Apache-2.0, https://crates.io/crates/libcrux-macros/0.0.3
+- libcrux-ml-kem, 0.0.10, Apache-2.0, https://crates.io/crates/libcrux-ml-kem/0.0.10
+- libcrux-platform, 0.0.3, Apache-2.0, https://crates.io/crates/libcrux-platform/0.0.3
+- libcrux-secrets, 0.0.6, Apache-2.0, https://crates.io/crates/libcrux-secrets/0.0.6
+- libcrux-sha2, 0.0.8, Apache-2.0, https://crates.io/crates/libcrux-sha2/0.0.8
+- libcrux-sha3, 0.0.10, Apache-2.0, https://crates.io/crates/libcrux-sha3/0.0.10
+- libcrux-traits, 0.0.8, Apache-2.0, https://crates.io/crates/libcrux-traits/0.0.8
+- libloading, 0.8.9, ISC, https://crates.io/crates/libloading/0.8.9
+- libm, 0.2.16, MIT, https://crates.io/crates/libm/0.2.16
+- libsignal-account-keys, AGPL-3.0, https://crates.io/crates/libsignal-account-keys
+- libsignal-bridge, AGPL-3.0, https://crates.io/crates/libsignal-bridge
+- libsignal-bridge-macros, AGPL-3.0, https://crates.io/crates/libsignal-bridge-macros
+- libsignal-bridge-types, AGPL-3.0, https://crates.io/crates/libsignal-bridge-types
+- libsignal-core, AGPL-3.0, https://crates.io/crates/libsignal-core
+- libsignal-debug, AGPL-3.0, https://crates.io/crates/libsignal-debug
+- libsignal-jni, AGPL-3.0, https://crates.io/crates/libsignal-jni
+- libsignal-jni-impl, AGPL-3.0, https://crates.io/crates/libsignal-jni-impl
+- libsignal-keytrans, AGPL-3.0, https://crates.io/crates/libsignal-keytrans
+- libsignal-message-backup, AGPL-3.0, https://crates.io/crates/libsignal-message-backup
+- libsignal-message-backup-macros, AGPL-3.0, https://crates.io/crates/libsignal-message-backup-macros
+- libsignal-net, AGPL-3.0, https://crates.io/crates/libsignal-net
+- libsignal-net-chat, AGPL-3.0, https://crates.io/crates/libsignal-net-chat
+- libsignal-net-grpc, AGPL-3.0, https://crates.io/crates/libsignal-net-grpc
+- libsignal-net-infra, AGPL-3.0, https://crates.io/crates/libsignal-net-infra
+- libsignal-protocol, AGPL-3.0, https://crates.io/crates/libsignal-protocol
+- libsignal-svrb, AGPL-3.0, https://crates.io/crates/libsignal-svrb
+- libz-sys, 1.1.29, MIT, https://crates.io/crates/libz-sys/1.1.29
+- linux-raw-sys, 0.12.1, MIT, https://crates.io/crates/linux-raw-sys/0.12.1
+- linux-raw-sys, 0.4.15, MIT, https://crates.io/crates/linux-raw-sys/0.4.15
+- log, 0.4.33, MIT, https://crates.io/crates/log/0.4.33
+- macro_rules_attribute, 0.2.2, MIT, https://crates.io/crates/macro_rules_attribute/0.2.2
+- macro_rules_attribute-proc_macro, 0.2.2, MIT, https://crates.io/crates/macro_rules_attribute-proc_macro/0.2.2
+- mediasan-common, 0.5.4, MIT, https://crates.io/crates/mediasan-common/0.5.4
+- memchr, 2.8.2, MIT, https://crates.io/crates/memchr/2.8.2
+- minimal-lexical, 0.2.1, MIT, https://crates.io/crates/minimal-lexical/0.2.1
+- miniz_oxide, 0.8.9, MIT, https://crates.io/crates/miniz_oxide/0.8.9
+- mio, 1.2.1, MIT, https://crates.io/crates/mio/1.2.1
+- mp4san, 0.5.4, MIT, https://crates.io/crates/mp4san/0.5.4
+- mp4san-derive, 0.5.4, MIT, https://crates.io/crates/mp4san-derive/0.5.4
+- multimap, 0.10.1, MIT, https://crates.io/crates/multimap/0.10.1
+- nom, 7.1.3, MIT, https://crates.io/crates/nom/7.1.3
+- nonzero_ext, 0.3.0, Apache-2.0, https://crates.io/crates/nonzero_ext/0.3.0
+- num-integer, 0.1.46, MIT, https://crates.io/crates/num-integer/0.1.46
+- num-traits, 0.2.19, MIT, https://crates.io/crates/num-traits/0.2.19
+- num_enum, 0.7.6, MIT, https://crates.io/crates/num_enum/0.7.6
+- num_enum_derive, 0.7.6, MIT, https://crates.io/crates/num_enum_derive/0.7.6
+- object, 0.37.3, MIT, https://crates.io/crates/object/0.37.3
+- once_cell, 1.21.4, MIT, https://crates.io/crates/once_cell/1.21.4
+- openssl-macros, 0.1.1, MIT, https://crates.io/crates/openssl-macros/0.1.1
+- partial-default, 0.1.0, AGPL-3.0, https://crates.io/crates/partial-default/0.1.0
+- partial-default-derive, 0.1.0, AGPL-3.0, https://crates.io/crates/partial-default-derive/0.1.0
+- password-hash, 0.5.0, MIT, https://crates.io/crates/password-hash/0.5.0
+- paste, 1.0.15, MIT, https://crates.io/crates/paste/1.0.15
+- pbjson, 0.9.0, MIT, https://crates.io/crates/pbjson/0.9.0
+- pbjson-build, 0.9.0, MIT, https://crates.io/crates/pbjson-build/0.9.0
+- pbjson-types, 0.9.0, MIT, https://crates.io/crates/pbjson-types/0.9.0
+- percent-encoding, 2.3.2, MIT, https://crates.io/crates/percent-encoding/2.3.2
+- petgraph, 0.8.3, MIT, https://crates.io/crates/petgraph/0.8.3
+- pin-project, 1.1.13, MIT, https://crates.io/crates/pin-project/1.1.13
+- pin-project-internal, 1.1.13, MIT, https://crates.io/crates/pin-project-internal/1.1.13
+- pin-project-lite, 0.2.17, MIT, https://crates.io/crates/pin-project-lite/0.2.17
+- pkg-config, 0.3.33, MIT, https://crates.io/crates/pkg-config/0.3.33
+- poksho, AGPL-3.0, https://crates.io/crates/poksho
+- poly1305, 0.9.1, MIT, https://crates.io/crates/poly1305/0.9.1
+- polyval, 0.7.3, MIT, https://crates.io/crates/polyval/0.7.3
+- ppv-lite86, 0.2.21, MIT, https://crates.io/crates/ppv-lite86/0.2.21
+- prettyplease, 0.2.37, MIT, https://crates.io/crates/prettyplease/0.2.37
+- proc-macro-crate, 3.5.0, MIT, https://crates.io/crates/proc-macro-crate/3.5.0
+- proc-macro2, 1.0.106, MIT, https://crates.io/crates/proc-macro2/1.0.106
+- prost, 0.14.4, Apache-2.0, https://crates.io/crates/prost/0.14.4
+- prost-build, 0.14.4, Apache-2.0, https://crates.io/crates/prost-build/0.14.4
+- prost-derive, 0.14.4, Apache-2.0, https://crates.io/crates/prost-derive/0.14.4
+- prost-types, 0.14.4, Apache-2.0, https://crates.io/crates/prost-types/0.14.4
+- protobuf, 3.7.2, MIT, https://crates.io/crates/protobuf/3.7.2
+- protobuf-codegen, 3.7.2, MIT, https://crates.io/crates/protobuf-codegen/3.7.2
+- protobuf-parse, 3.7.2, MIT AND BSD-3-Clause, https://crates.io/crates/protobuf-parse/3.7.2
+- protobuf-support, 3.7.2, MIT, https://crates.io/crates/protobuf-support/3.7.2
+- quote, 1.0.46, MIT, https://crates.io/crates/quote/1.0.46
+- rand, 0.10.2, MIT, https://crates.io/crates/rand/0.10.2
+- rand, 0.9.4, MIT, https://crates.io/crates/rand/0.9.4
+- rand_chacha, 0.9.0, MIT, https://crates.io/crates/rand_chacha/0.9.0
+- rand_core, 0.10.1, MIT, https://crates.io/crates/rand_core/0.10.1
+- rand_core, 0.6.4, MIT, https://crates.io/crates/rand_core/0.6.4
+- rand_core, 0.9.5, MIT, https://crates.io/crates/rand_core/0.9.5
+- rand_distr, 0.5.1, MIT, https://crates.io/crates/rand_distr/0.5.1
+- rangemap, 1.7.1, MIT, https://crates.io/crates/rangemap/1.7.1
+- rayon, 1.12.0, MIT, https://crates.io/crates/rayon/1.12.0
+- rayon-core, 1.13.0, MIT, https://crates.io/crates/rayon-core/1.13.0
+- ref-cast, 1.0.25, MIT, https://crates.io/crates/ref-cast/1.0.25
+- ref-cast-impl, 1.0.25, MIT, https://crates.io/crates/ref-cast-impl/1.0.25
+- regex, 1.12.4, MIT, https://crates.io/crates/regex/1.12.4
+- regex-automata, 0.4.14, MIT, https://crates.io/crates/regex-automata/0.4.14
+- regex-syntax, 0.8.11, MIT, https://crates.io/crates/regex-syntax/0.8.11
+- ring, 0.17.14, Apache-2.0 AND BSD-3-Clause, https://crates.io/crates/ring/0.17.14
+- ring, 0.17.14, ISC, https://crates.io/crates/ring/0.17.14
+- rustc-demangle, 0.1.27, MIT, https://crates.io/crates/rustc-demangle/0.1.27
+- rustc-hash, 2.1.3, MIT, https://crates.io/crates/rustc-hash/2.1.3
+- rustc_version, 0.4.1, MIT, https://crates.io/crates/rustc_version/0.4.1
+- rustix, 0.38.44, MIT, https://crates.io/crates/rustix/0.38.44
+- rustix, 1.1.4, MIT, https://crates.io/crates/rustix/1.1.4
+- rustls, 0.23.46, MIT, https://crates.io/crates/rustls/0.23.46
+- rustls-pki-types, 1.15.0, MIT, https://crates.io/crates/rustls-pki-types/1.15.0
+- rustls-platform-verifier, 0.7.1, MIT, https://crates.io/crates/rustls-platform-verifier/0.7.1
+- rustls-platform-verifier-android, 0.2.0, MIT, https://crates.io/crates/rustls-platform-verifier-android/0.2.0
+- rustls-webpki, 0.103.16, ISC, https://crates.io/crates/rustls-webpki/0.103.16
+- rustversion, 1.0.23, MIT, https://crates.io/crates/rustversion/1.0.23
+- same-file, 1.0.6, MIT, https://crates.io/crates/same-file/1.0.6
+- scopeguard, 1.2.0, MIT, https://crates.io/crates/scopeguard/1.2.0
+- semver, 1.0.28, MIT, https://crates.io/crates/semver/1.0.28
+- serde, 1.0.228, MIT, https://crates.io/crates/serde/1.0.228
+- serde_core, 1.0.228, MIT, https://crates.io/crates/serde_core/1.0.228
+- serde_derive, 1.0.228, MIT, https://crates.io/crates/serde_derive/1.0.228
+- serde_json, 1.0.150, MIT, https://crates.io/crates/serde_json/1.0.150
+- serde_with, 3.21.0, MIT, https://crates.io/crates/serde_with/3.21.0
+- serde_with_macros, 3.21.0, MIT, https://crates.io/crates/serde_with_macros/3.21.0
+- sha1, 0.10.6, MIT, https://crates.io/crates/sha1/0.10.6
+- sha1, 0.11.0, MIT, https://crates.io/crates/sha1/0.11.0
+- sha2, 0.11.0, MIT, https://crates.io/crates/sha2/0.11.0
+- shlex, 1.3.0, MIT, https://crates.io/crates/shlex/1.3.0
+- shlex, 2.0.1, MIT, https://crates.io/crates/shlex/2.0.1
+- signal-crypto, AGPL-3.0, https://crates.io/crates/signal-crypto
+- signal-media, AGPL-3.0, https://crates.io/crates/signal-media
+- signature, 3.0.0, MIT, https://crates.io/crates/signature/3.0.0
+- simd-adler32, 0.3.9, MIT, https://crates.io/crates/simd-adler32/0.3.9
+- simd_cesu8, 1.1.1, MIT, https://crates.io/crates/simd_cesu8/1.1.1
+- simdutf8, 0.1.5, MIT, https://crates.io/crates/simdutf8/0.1.5
+- slab, 0.4.12, MIT, https://crates.io/crates/slab/0.4.12
+- smallvec, 1.15.2, MIT, https://crates.io/crates/smallvec/1.15.2
+- snow, 0.10.0, MIT, https://crates.io/crates/snow/0.10.0
+- socket2, 0.6.4, MIT, https://crates.io/crates/socket2/0.6.4
+- sorted-vec, 0.8.10, Apache-2.0, https://crates.io/crates/sorted-vec/0.8.10
+- spqr, 1.6.0, AGPL-3.0, https://crates.io/crates/spqr/1.6.0
+- static_assertions, 1.1.0, MIT, https://crates.io/crates/static_assertions/1.1.0
+- strsim, 0.11.1, MIT, https://crates.io/crates/strsim/0.11.1
+- strum, 0.28.0, MIT, https://crates.io/crates/strum/0.28.0
+- strum_macros, 0.28.0, MIT, https://crates.io/crates/strum_macros/0.28.0
+- subtle, 2.6.1, BSD-3-Clause, https://crates.io/crates/subtle/2.6.1
+- syn, 2.0.118, MIT, https://crates.io/crates/syn/2.0.118
+- syn-mid, 0.6.1, MIT, https://crates.io/crates/syn-mid/0.6.1
+- sync_wrapper, 1.0.2, Apache-2.0, https://crates.io/crates/sync_wrapper/1.0.2
+- tempfile, 3.27.0, MIT, https://crates.io/crates/tempfile/3.27.0
+- thiserror, 1.0.69, MIT, https://crates.io/crates/thiserror/1.0.69
+- thiserror, 2.0.18, MIT, https://crates.io/crates/thiserror/2.0.18
+- thiserror-impl, 1.0.69, MIT, https://crates.io/crates/thiserror-impl/1.0.69
+- thiserror-impl, 2.0.18, MIT, https://crates.io/crates/thiserror-impl/2.0.18
+- tokio, 1.54.1, MIT, https://crates.io/crates/tokio/1.54.1
+- tokio-boring, 5.3.0, MIT, https://crates.io/crates/tokio-boring/5.3.0
+- tokio-macros, 2.7.0, MIT, https://crates.io/crates/tokio-macros/2.7.0
+- tokio-socks, 0.5.3, MIT, https://crates.io/crates/tokio-socks/0.5.3
+- tokio-stream, 0.1.18, MIT, https://crates.io/crates/tokio-stream/0.1.18
+- tokio-tungstenite, 0.29.0, MIT, https://crates.io/crates/tokio-tungstenite/0.29.0
+- tokio-util, 0.7.18, MIT, https://crates.io/crates/tokio-util/0.7.18
+- toml_datetime, 1.1.1+spec-1.1.0, MIT, https://crates.io/crates/toml_datetime/1.1.1+spec-1.1.0
+- toml_edit, 0.25.12+spec-1.1.0, MIT, https://crates.io/crates/toml_edit/0.25.12+spec-1.1.0
+- toml_parser, 1.1.2+spec-1.1.0, MIT, https://crates.io/crates/toml_parser/1.1.2+spec-1.1.0
+- tonic, 0.14.6, MIT, https://crates.io/crates/tonic/0.14.6
+- tonic-build, 0.14.6, MIT, https://crates.io/crates/tonic-build/0.14.6
+- tonic-prost, 0.14.6, MIT, https://crates.io/crates/tonic-prost/0.14.6
+- tonic-prost-build, 0.14.6, MIT, https://crates.io/crates/tonic-prost-build/0.14.6
+- tower-layer, 0.3.3, MIT, https://crates.io/crates/tower-layer/0.3.3
+- tower-service, 0.3.3, MIT, https://crates.io/crates/tower-service/0.3.3
+- tracing, 0.1.44, MIT, https://crates.io/crates/tracing/0.1.44
+- tracing-attributes, 0.1.31, MIT, https://crates.io/crates/tracing-attributes/0.1.31
+- tracing-core, 0.1.36, MIT, https://crates.io/crates/tracing-core/0.1.36
+- try-lock, 0.2.5, MIT, https://crates.io/crates/try-lock/0.2.5
+- tungstenite, 0.29.0, MIT, https://crates.io/crates/tungstenite/0.29.0
+- typenum, 1.20.1, MIT, https://crates.io/crates/typenum/1.20.1
+- unicode-ident, 1.0.24, MIT, https://crates.io/crates/unicode-ident/1.0.24
+- unicode-ident, 1.0.24, Unicode-3.0, https://crates.io/crates/unicode-ident/1.0.24
+- unicode-segmentation, 1.13.3, MIT, https://crates.io/crates/unicode-segmentation/1.13.3
+- unicode-xid, 0.2.6, MIT, https://crates.io/crates/unicode-xid/0.2.6
+- universal-hash, 0.6.1, MIT, https://crates.io/crates/universal-hash/0.6.1
+- untrusted, 0.9.0, ISC, https://crates.io/crates/untrusted/0.9.0
+- usernames, AGPL-3.0, https://crates.io/crates/usernames
+- uuid, 1.23.4, MIT, https://crates.io/crates/uuid/1.23.4
+- vcpkg, 0.2.15, MIT, https://crates.io/crates/vcpkg/0.2.15
+- version_check, 0.9.5, MIT, https://crates.io/crates/version_check/0.9.5
+- visibility, 0.1.1, MIT, https://crates.io/crates/visibility/0.1.1
+- walkdir, 2.5.0, MIT, https://crates.io/crates/walkdir/2.5.0
+- want, 0.3.1, MIT, https://crates.io/crates/want/0.3.1
+- webpsan, 0.5.4, MIT, https://crates.io/crates/webpsan/0.5.4
+- which, 4.4.2, MIT, https://crates.io/crates/which/4.4.2
+- winnow, 1.0.3, MIT, https://crates.io/crates/winnow/1.0.3
+- x25519-dalek, 3.0.0, BSD-3-Clause, https://crates.io/crates/x25519-dalek/3.0.0
+- zerocopy, 0.8.53, MIT, https://crates.io/crates/zerocopy/0.8.53
+- zerocopy-derive, 0.8.53, MIT, https://crates.io/crates/zerocopy-derive/0.8.53
+- zeroize, 1.9.0, MIT, https://crates.io/crates/zeroize/1.9.0
+- zeroize_derive, 1.5.0, MIT, https://crates.io/crates/zeroize_derive/1.5.0
+- zkcredential, AGPL-3.0, https://crates.io/crates/zkcredential
+- zkgroup, AGPL-3.0, https://crates.io/crates/zkgroup
+- zmij, 1.0.21, MIT, https://crates.io/crates/zmij/1.0.21
+
+Data, models and artwork (22)
+- 3D-Speaker CAM++ speaker embedding (VoxCeleb), sherpa-onnx speaker-recongition-models 3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx, Apache-2.0, https://github.com/modelscope/3D-Speaker
+- Bitchat BIT lettering, 1e71e62, Unlicense, https://github.com/permissionlesstech/bitchat/blob/1e71e626effc7ab9eb61ca7c144de41eafa3a1c6/bitchat/Assets.xcassets/AppIcon.appiconset/icon_256x256.png
+- blink-multilingual-64M static embedding model, minishlab/blink-multilingual-64M a7198ef, MIT, https://huggingface.co/minishlab/blink-multilingual-64M
+- Bonjour network mark, supplied, Not licensed (trademark of Apple Inc.), https://en.wikipedia.org/wiki/Bonjour_(software)#/media/File:Apple_Bonjour_Icon.tiff
+- English pronunciation lexicon (lexicon-en-us.txt), sherpa-onnx tts-models, BSD-2-Clause AND Apache-2.0, https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+- GeoNames gazetteer, cities15000, dump of 2026-11-23, CC-BY-4.0, https://www.geonames.org
+- GTCRN speech enhancement, sherpa-onnx speech-enhancement-models gtcrn_simple.onnx, MIT, https://github.com/Xiaobin-Rong/gtcrn
+- KDE K gear, official press kit, LGPL, https://kde.org/stuff/clipart/
+- libphonenumber offline geocoding data, 9.0.32, as bundled by github.com/nyaruka/phonenumbers v1.8.1, Apache-2.0, https://github.com/google/libphonenumber/tree/master/resources/geocoding
+- LocalSend verification icon ordering, 1.19.0, Apache-2.0, https://github.com/localsend/localsend/blob/v1.19.0/app/lib/util/fingerprint_alphabet.dart
+- Material Icons by Google, Flutter 3.41.9 font archive, CC-BY-4.0, https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip
+- ML Kit models and Gemini Nano, Google Play services, ML Kit Terms of Service, https://developers.google.com/ml-kit/terms
+- MVARCS mark-certificate roots, 482fffe, Unlicense, https://github.com/markcerts/mvarcs
+- OpenStreetMap map tiles, tile.openstreetmap.org, ODbL-1.0 (data), CC-BY-SA-2.0 (cartography), https://www.openstreetmap.org/copyright
+- OPUS-MT translation models (mul-en, en-mul), Xenova/opus-mt-mul-en 72a05e4, Xenova/opus-mt-en-mul e57f975, Apache-2.0, https://huggingface.co/Helsinki-NLP/opus-mt-mul-en
+- Piper voices en_US-kristin-medium and en_US-john-medium, sherpa-onnx tts-models (int8), Public domain, https://brycebeattie.com/files/tts/
+- Pocket TTS (int8 sherpa-onnx export), csukuangfj2/sherpa-onnx-pocket-tts-int8-2026-01-26 4145e1e, CC-BY-4.0, https://huggingface.co/kyutai/pocket-tts
+- Quick Share network mark, 2024 launch mark, Public domain (trademark of its owners), https://commons.wikimedia.org/wiki/File:Quickshare.svg
+- Silero VAD, sherpa-onnx asr-models silero_vad.onnx, MIT, https://github.com/snakers4/silero-vad
+- Simple Icons network marks, 16.38.1, CC0-1.0 (trademarks of their owners), https://simpleicons.org
+- Slack and LinkedIn network marks, pinned brand artwork, Trademarks of their owners, https://brand.slackhq.com/logo
+- Whisper speech models (ggml-base-q5_1, ggml-small-q5_1), ggerganov/whisper.cpp, MIT, https://huggingface.co/ggerganov/whisper.cpp

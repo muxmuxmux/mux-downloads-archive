@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">mux</string>
+    <string name="quick_share_listener_name">mux: Quick Share device names</string>
+    <string name="nfc_tag_service_name">mux: Tap to share on Connect</string>
+</resources>
